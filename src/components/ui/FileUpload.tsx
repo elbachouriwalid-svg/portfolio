@@ -32,7 +32,7 @@ export function FileUpload({
   currentUrl,
   label = "Uploader un fichier",
   hint,
-  accentColor = "#0077FF",
+  accentColor = "#5AA9FF",
   previewType = "auto",
 }: FileUploadProps) {
   const [uploading, setUploading] = useState(false);
@@ -165,15 +165,15 @@ export function FileUpload({
                   src={uploadedUrl}
                   alt="Aperçu"
                   className="w-full max-h-56 object-contain rounded-xl"
-                  style={{ background: "rgba(5,13,26,0.6)" }}
+                  style={{ background: "rgba(7,9,12,0.6)" }}
                   onError={() => setStatus("error")}
                 />
                 <div className="absolute inset-0 flex items-end justify-between p-3 pointer-events-none"
-                  style={{ background: "linear-gradient(to top, rgba(5,13,26,0.7) 0%, transparent 60%)" }}>
+                  style={{ background: "linear-gradient(to top, rgba(7,9,12,0.7) 0%, transparent 60%)" }}>
                   <div className="flex items-center gap-2">
                     <ImageIcon size={13} style={{ color: accent }} />
                     <span className="text-xs font-medium" style={{ color: "white" }}>{uploadedFileName || "Image"}</span>
-                    {uploadedSize && <span className="text-xs" style={{ color: "#64748B" }}>{uploadedSize}</span>}
+                    {uploadedSize && <span className="text-xs" style={{ color: "#8B96A5" }}>{uploadedSize}</span>}
                   </div>
                 </div>
               </div>
@@ -190,7 +190,7 @@ export function FileUpload({
                   <div className="text-sm font-medium truncate" style={{ color: "white" }}>
                     {uploadedFileName || "Fichier uploadé"}
                   </div>
-                  {uploadedSize && <div className="text-xs" style={{ color: "#64748B" }}>{uploadedSize}</div>}
+                  {uploadedSize && <div className="text-xs" style={{ color: "#8B96A5" }}>{uploadedSize}</div>}
                 </div>
                 <a href={uploadedUrl} target="_blank" rel="noopener noreferrer"
                   className="w-8 h-8 flex items-center justify-center rounded-lg flex-shrink-0 transition-opacity hover:opacity-70"
@@ -230,12 +230,12 @@ export function FileUpload({
         >
           <div className="w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-3"
             style={{ background: `${accent}10`, border: `1px solid ${accent}25` }}>
-            <Upload size={22} style={{ color: isDragging ? accent : "#475569" }} />
+            <Upload size={22} style={{ color: isDragging ? accent : "#6F7A89" }} />
           </div>
           <p className="text-sm font-medium mb-1" style={{ color: isDragging ? accent : "#94A3B8" }}>
             {isDragging ? "Relâche pour uploader" : label}
           </p>
-          <p className="text-xs" style={{ color: "#334155" }}>
+          <p className="text-xs" style={{ color: "#525C69" }}>
             {hint || `Glisser-déposer ou cliquer · Max ${maxSizeMB} MB`}
           </p>
         </div>
@@ -245,7 +245,7 @@ export function FileUpload({
       <AnimatePresence>
         {uploading && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-            className="p-4 rounded-xl" style={{ background: "rgba(13,21,37,0.8)", border: `1px solid ${accent}25` }}>
+            className="p-4 rounded-xl" style={{ background: "rgba(13,16,21,0.8)", border: `1px solid ${accent}25` }}>
             <div className="flex items-center justify-between mb-2">
               <span className="text-xs font-medium" style={{ color: "#94A3B8" }}>Upload en cours...</span>
               <span className="text-xs font-bold" style={{ color: accent }}>{Math.round(progress)}%</span>
@@ -258,7 +258,7 @@ export function FileUpload({
                 transition={{ duration: 0.3, ease: "easeOut" }}
               />
             </div>
-            <p className="text-xs mt-2" style={{ color: "#334155" }}>
+            <p className="text-xs mt-2" style={{ color: "#525C69" }}>
               Ne fermez pas cette fenêtre pendant l&apos;upload...
             </p>
           </motion.div>
@@ -274,7 +274,7 @@ export function FileUpload({
             <CheckCircle size={16} style={{ color: "#22C55E", flexShrink: 0 }} />
             <div className="flex-1">
               <p className="text-xs font-semibold" style={{ color: "#22C55E" }}>Upload réussi !</p>
-              <p className="text-xs" style={{ color: "#475569" }}>Le fichier est maintenant accessible publiquement.</p>
+              <p className="text-xs" style={{ color: "#6F7A89" }}>Le fichier est maintenant accessible publiquement.</p>
             </div>
           </motion.div>
         )}
@@ -286,7 +286,7 @@ export function FileUpload({
               <AlertCircle size={16} style={{ color: "#EF4444", flexShrink: 0, marginTop: "1px" }} />
               <div className="flex-1">
                 <p className="text-xs font-semibold mb-0.5" style={{ color: "#EF4444" }}>Erreur d&apos;upload</p>
-                <p className="text-xs leading-relaxed" style={{ color: "#64748B" }}>{errorMsg}</p>
+                <p className="text-xs leading-relaxed" style={{ color: "#8B96A5" }}>{errorMsg}</p>
               </div>
             </div>
             <button onClick={() => inputRef.current?.click()}

@@ -52,16 +52,16 @@ function SkillBar({ item, delay }: { item: Competency; delay: number }) {
     <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay, duration: 0.6 }} className="mb-5">
       <div className="flex items-center justify-between mb-2">
         <span className="text-sm font-medium" style={{ color: "#CBD5E1" }}>{item.name_fr}</span>
-        <div className="flex gap-3 text-xs" style={{ color: "#475569" }}>
-          <span style={{ color: "#0077FF" }}>Actuel: {item.current_level}%</span>
-          <span style={{ color: "#FF6B00" }}>Cible: {item.target_level}%</span>
+        <div className="flex gap-3 text-xs" style={{ color: "#6F7A89" }}>
+          <span style={{ color: "#5AA9FF" }}>Actuel: {item.current_level}%</span>
+          <span style={{ color: "#FF6A1A" }}>Cible: {item.target_level}%</span>
         </div>
       </div>
       <div className="relative h-2 rounded-full overflow-hidden" style={{ background: "rgba(255,255,255,0.05)" }}>
         <motion.div initial={{ width: 0 }} whileInView={{ width: `${item.target_level}%` }} viewport={{ once: true }} transition={{ delay: delay + 0.1, duration: 1, ease: "easeOut" }}
-          className="absolute inset-y-0 left-0 rounded-full opacity-20" style={{ background: "#FF6B00" }} />
+          className="absolute inset-y-0 left-0 rounded-full opacity-20" style={{ background: "#FF6A1A" }} />
         <motion.div initial={{ width: 0 }} whileInView={{ width: `${item.current_level}%` }} viewport={{ once: true }} transition={{ delay: delay + 0.2, duration: 1, ease: "easeOut" }}
-          className="absolute inset-y-0 left-0 rounded-full" style={{ background: "linear-gradient(90deg, #0077FF, #00C3FF)", boxShadow: "0 0 8px rgba(0,195,255,0.5)" }} />
+          className="absolute inset-y-0 left-0 rounded-full" style={{ background: "linear-gradient(90deg, #5AA9FF, #36C5F0)", boxShadow: "0 0 8px rgba(54,197,240,0.5)" }} />
       </div>
     </motion.div>
   );
@@ -77,18 +77,18 @@ function ProcessModule({ proc, index }: { proc: Process; index: number }) {
       viewport={{ once: true }}
       transition={{ delay: index * 0.06, duration: 0.5 }}
       className="rounded-2xl overflow-hidden"
-      style={{ background: "rgba(13,21,37,0.7)", border: `1px solid ${open ? "rgba(255,107,0,0.3)" : "rgba(255,107,0,0.12)"}`, transition: "border-color 0.3s" }}
+      style={{ background: "rgba(13,16,21,0.7)", border: `1px solid ${open ? "rgba(255,106,26,0.3)" : "rgba(255,106,26,0.12)"}`, transition: "border-color 0.3s" }}
     >
       <button className="w-full flex items-center gap-4 p-5 text-left" onClick={() => setOpen(!open)}>
         <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
-          style={{ background: open ? "rgba(255,107,0,0.2)" : "rgba(255,107,0,0.08)", border: "1px solid rgba(255,107,0,0.2)", transition: "background 0.3s" }}>
-          <Factory size={18} style={{ color: "#FF6B00" }} />
+          style={{ background: open ? "rgba(255,106,26,0.2)" : "rgba(255,106,26,0.08)", border: "1px solid rgba(255,106,26,0.2)", transition: "background 0.3s" }}>
+          <Factory size={18} style={{ color: "#FF6A1A" }} />
         </div>
         <div className="flex-1 min-w-0">
           <div className="font-semibold text-sm" style={{ color: "white" }}>{proc.name_fr}</div>
-          <div className="label-tag mt-0.5" style={{ color: "#475569" }}>{proc.company}</div>
+          <div className="label-tag mt-0.5" style={{ color: "#6F7A89" }}>{proc.company}</div>
         </div>
-        <div style={{ color: open ? "#FF6B00" : "#475569", transition: "color 0.3s" }}>
+        <div style={{ color: open ? "#FF6A1A" : "#6F7A89", transition: "color 0.3s" }}>
           {open ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
         </div>
       </button>
@@ -100,27 +100,27 @@ function ProcessModule({ proc, index }: { proc: Process; index: number }) {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.35, ease: "easeInOut" }}
-            style={{ borderTop: "1px solid rgba(255,107,0,0.1)" }}
+            style={{ borderTop: "1px solid rgba(255,106,26,0.1)" }}
           >
             <div className="p-5 space-y-4">
               {proc.description_fr && (
                 <div>
-                  <div className="label-tag mb-2 flex items-center gap-1.5" style={{ color: "#FF6B00" }}>
+                  <div className="label-tag mb-2 flex items-center gap-1.5" style={{ color: "#FF6A1A" }}>
                     <FileText size={10} /> DESCRIPTION TECHNIQUE
                   </div>
                   <p className="text-sm leading-relaxed" style={{ color: "#94A3B8" }}>{proc.description_fr}</p>
                 </div>
               )}
               {proc.notes && (
-                <div className="p-3 rounded-xl" style={{ background: "rgba(255,107,0,0.05)", border: "1px solid rgba(255,107,0,0.1)" }}>
-                  <div className="label-tag mb-1 flex items-center gap-1.5" style={{ color: "#FF8C33" }}>
+                <div className="p-3 rounded-xl" style={{ background: "rgba(255,106,26,0.05)", border: "1px solid rgba(255,106,26,0.1)" }}>
+                  <div className="label-tag mb-1 flex items-center gap-1.5" style={{ color: "#36C5F0" }}>
                     <StickyNote size={10} /> NOTES
                   </div>
-                  <p className="text-xs leading-relaxed" style={{ color: "#64748B" }}>{proc.notes}</p>
+                  <p className="text-xs leading-relaxed" style={{ color: "#8B96A5" }}>{proc.notes}</p>
                 </div>
               )}
-              <div className="p-3 rounded-xl" style={{ background: "rgba(0,119,255,0.04)", border: "1px solid rgba(0,119,255,0.08)" }}>
-                <p className="text-xs" style={{ color: "#334155" }}>
+              <div className="p-3 rounded-xl" style={{ background: "rgba(90,169,255,0.04)", border: "1px solid rgba(90,169,255,0.08)" }}>
+                <p className="text-xs" style={{ color: "#525C69" }}>
                   📁 Documents, photos et schémas techniques peuvent être ajoutés depuis le tableau de bord admin.
                 </p>
               </div>
@@ -149,16 +149,16 @@ export default function ExpertisePage() {
   }, []);
 
   return (
-    <div style={{ background: "var(--color-bg-primary)" }}>
+    <div>
       {/* Hero */}
-      <section className="relative pt-32 pb-20 overflow-hidden" style={{ background: "linear-gradient(180deg, rgba(0,119,255,0.05) 0%, transparent 100%)" }}>
+      <section className="relative pt-32 pb-20 overflow-hidden" style={{ background: "linear-gradient(180deg, rgba(90,169,255,0.05) 0%, transparent 100%)" }}>
         <div className="absolute inset-0 industrial-grid opacity-30" />
         <ParticleField count={40} />
         <div className="container-portfolio relative z-10">
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
-            <div className="label-tag mb-4" style={{ color: "#0077FF" }}>◆ TERRAIN</div>
-            <h1 className="heading-hero mb-4" style={{ color: "white", fontFamily: "var(--font-manrope)" }}>Expertise Terrain</h1>
-            <p className="text-lg max-w-2xl" style={{ color: "#64748B" }}>
+            <div className="label-tag mb-4" style={{ color: "#FF8A3D" }}>◆ TERRAIN</div>
+            <h1 className="heading-hero mb-4" style={{ color: "white", fontFamily: "var(--font-display)" }}>Expertise Terrain</h1>
+            <p className="text-lg max-w-2xl" style={{ color: "#8B96A5" }}>
               Parcours professionnel, compétences acquises et processus industriels maîtrisés dans des environnements de production exigeants.
             </p>
           </motion.div>
@@ -169,47 +169,47 @@ export default function ExpertisePage() {
       <section className="section-pad">
         <div className="container-portfolio">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-12">
-            <div className="label-tag mb-3" style={{ color: "#0077FF" }}>◆ PARCOURS</div>
-            <h2 className="heading-xl" style={{ color: "white", fontFamily: "var(--font-manrope)" }}>Expériences Professionnelles</h2>
+            <div className="label-tag mb-3" style={{ color: "#FF8A3D" }}>◆ PARCOURS</div>
+            <h2 className="heading-xl" style={{ color: "white", fontFamily: "var(--font-display)" }}>Expériences Professionnelles</h2>
           </motion.div>
 
           <div className="relative">
             <div className="absolute left-8 top-0 bottom-0 w-px hidden md:block"
-              style={{ background: "linear-gradient(to bottom, #0077FF, rgba(0,119,255,0.1))" }} />
+              style={{ background: "linear-gradient(to bottom, #5AA9FF, rgba(90,169,255,0.1))" }} />
             <div className="space-y-8">
               {STATIC_EXPERIENCES.map((exp, i) => (
                 <motion.div key={exp.id} initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }} transition={{ delay: i * 0.15, duration: 0.7 }} className="relative md:pl-20">
                   <div className="absolute left-6 top-6 w-4 h-4 rounded-full hidden md:flex items-center justify-center"
-                    style={{ background: exp.status === "current" ? "#0077FF" : "#1A2A4A", border: "2px solid #0077FF", boxShadow: exp.status === "current" ? "0 0 12px rgba(0,119,255,0.7)" : "none" }}>
-                    {exp.status === "current" && <div className="w-2 h-2 rounded-full" style={{ background: "#00C3FF", animation: "glow-pulse 2s infinite" }} />}
+                    style={{ background: exp.status === "current" ? "#5AA9FF" : "#1C232C", border: "2px solid #5AA9FF", boxShadow: exp.status === "current" ? "0 0 12px rgba(90,169,255,0.7)" : "none" }}>
+                    {exp.status === "current" && <div className="w-2 h-2 rounded-full" style={{ background: "#36C5F0", boxShadow: "0 0 10px 3px rgba(54,197,240,0.55)", animation: "glow-pulse 2s infinite" }} />}
                   </div>
                   <div className="p-6 rounded-2xl card-hover cursor-pointer"
-                    style={{ background: "rgba(13,21,37,0.7)", border: `1px solid ${exp.status === "current" ? "rgba(0,119,255,0.3)" : "rgba(0,119,255,0.1)"}` }}
+                    style={{ background: "rgba(13,16,21,0.7)", border: `1px solid ${exp.status === "current" ? "rgba(90,169,255,0.3)" : "rgba(90,169,255,0.1)"}` }}
                     onClick={() => setExpandedExp(expandedExp === exp.id ? null : exp.id)}>
                     <div className="flex items-start justify-between gap-4">
                       <div className="flex-1">
                         <div className="flex items-center gap-3 mb-1 flex-wrap">
-                          <h3 className="font-bold text-lg" style={{ color: "white", fontFamily: "var(--font-manrope)" }}>{exp.title_fr}</h3>
+                          <h3 className="font-bold text-lg" style={{ color: "white", fontFamily: "var(--font-display)" }}>{exp.title_fr}</h3>
                           {exp.status === "current" && <IndustrialBadge>En poste</IndustrialBadge>}
                         </div>
                         <div className="flex items-center gap-4 flex-wrap">
-                          <span className="font-semibold" style={{ color: "#0077FF" }}>{exp.company}</span>
-                          <div className="flex items-center gap-1.5" style={{ color: "#475569" }}><MapPin size={12} /><span className="text-xs">{exp.location}</span></div>
-                          <div className="flex items-center gap-1.5" style={{ color: "#475569" }}><Calendar size={12} /><span className="text-xs">{exp.period_start} — {exp.period_end ?? "Présent"}</span></div>
+                          <span className="font-semibold" style={{ color: "#5AA9FF" }}>{exp.company}</span>
+                          <div className="flex items-center gap-1.5" style={{ color: "#6F7A89" }}><MapPin size={12} /><span className="text-xs">{exp.location}</span></div>
+                          <div className="flex items-center gap-1.5" style={{ color: "#6F7A89" }}><Calendar size={12} /><span className="text-xs">{exp.period_start} — {exp.period_end ?? "Présent"}</span></div>
                         </div>
                       </div>
-                      <div style={{ color: "#475569" }}>{expandedExp === exp.id ? <ChevronUp size={18} /> : <ChevronDown size={18} />}</div>
+                      <div style={{ color: "#6F7A89" }}>{expandedExp === exp.id ? <ChevronUp size={18} /> : <ChevronDown size={18} />}</div>
                     </div>
                     {expandedExp === exp.id && (
                       <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }}
-                        transition={{ duration: 0.4 }} className="mt-5 pt-5" style={{ borderTop: "1px solid rgba(0,119,255,0.1)" }}>
-                        <p className="text-sm mb-5 leading-relaxed" style={{ color: "#64748B" }}>{exp.description_fr}</p>
-                        <div className="label-tag mb-3" style={{ color: "#475569" }}>COMPÉTENCES ACQUISES</div>
+                        transition={{ duration: 0.4 }} className="mt-5 pt-5" style={{ borderTop: "1px solid rgba(90,169,255,0.1)" }}>
+                        <p className="text-sm mb-5 leading-relaxed" style={{ color: "#8B96A5" }}>{exp.description_fr}</p>
+                        <div className="label-tag mb-3" style={{ color: "#6F7A89" }}>COMPÉTENCES ACQUISES</div>
                         <div className="flex flex-wrap gap-2">
                           {exp.skills.map((skill) => (
                             <span key={skill} className="px-3 py-1 rounded-lg text-xs font-medium"
-                              style={{ background: "rgba(0,119,255,0.1)", border: "1px solid rgba(0,119,255,0.2)", color: "#94A3B8" }}>
+                              style={{ background: "rgba(90,169,255,0.1)", border: "1px solid rgba(90,169,255,0.2)", color: "#94A3B8" }}>
                               {skill}
                             </span>
                           ))}
@@ -228,20 +228,20 @@ export default function ExpertisePage() {
       <section className="section-pad" style={{ background: "rgba(0,0,0,0.2)" }}>
         <div className="container-portfolio">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-10">
-            <div className="label-tag mb-3" style={{ color: "#0077FF" }}>◆ ÉVOLUTION</div>
-            <h2 className="heading-xl" style={{ color: "white", fontFamily: "var(--font-manrope)" }}>Maîtrise des Compétences</h2>
+            <div className="label-tag mb-3" style={{ color: "#FF8A3D" }}>◆ ÉVOLUTION</div>
+            <h2 className="heading-xl" style={{ color: "white", fontFamily: "var(--font-display)" }}>Maîtrise des Compétences</h2>
           </motion.div>
 
           <div className="max-w-3xl">
             {competencies.map((c, i) => <SkillBar key={c.id} item={c} delay={i * 0.08} />)}
             <div className="flex gap-6 mt-6">
               <div className="flex items-center gap-2">
-                <div className="w-3 h-2 rounded-full" style={{ background: "linear-gradient(90deg, #0077FF, #00C3FF)" }} />
-                <span className="text-xs" style={{ color: "#475569" }}>Niveau actuel</span>
+                <div className="w-3 h-2 rounded-full" style={{ background: "linear-gradient(90deg, #5AA9FF, #36C5F0)" }} />
+                <span className="text-xs" style={{ color: "#6F7A89" }}>Niveau actuel</span>
               </div>
               <div className="flex items-center gap-2">
-                <div className="w-3 h-2 rounded-full" style={{ background: "#FF6B00", opacity: 0.4 }} />
-                <span className="text-xs" style={{ color: "#475569" }}>Objectif</span>
+                <div className="w-3 h-2 rounded-full" style={{ background: "#FF6A1A", opacity: 0.4 }} />
+                <span className="text-xs" style={{ color: "#6F7A89" }}>Objectif</span>
               </div>
             </div>
           </div>
@@ -252,9 +252,9 @@ export default function ExpertisePage() {
       <section className="section-pad">
         <div className="container-portfolio">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-10">
-            <div className="label-tag mb-3" style={{ color: "#FF6B00" }}>◆ PROCESSUS</div>
-            <h2 className="heading-xl mb-2" style={{ color: "white", fontFamily: "var(--font-manrope)" }}>Processus Industriels Maîtrisés</h2>
-            <p className="text-sm" style={{ color: "#475569" }}>
+            <div className="label-tag mb-3" style={{ color: "#FF6A1A" }}>◆ PROCESSUS</div>
+            <h2 className="heading-xl mb-2" style={{ color: "white", fontFamily: "var(--font-display)" }}>Processus Industriels Maîtrisés</h2>
+            <p className="text-sm" style={{ color: "#6F7A89" }}>
               Cliquez sur un processus pour explorer la description technique, les notes et les ressources associées.
             </p>
           </motion.div>

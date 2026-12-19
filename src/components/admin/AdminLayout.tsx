@@ -48,30 +48,30 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
     exact ? pathname === href : pathname.startsWith(href) && pathname !== "/admin";
 
   return (
-    <div className="min-h-screen flex" style={{ background: "#050D1A" }}>
+    <div className="min-h-screen flex" style={{ background: "#07090C" }}>
       {/* Sidebar */}
       <aside
         className={`fixed inset-y-0 left-0 z-40 w-64 flex-col transition-transform duration-300 ${sidebarOpen ? "translate-x-0" : "-translate-x-full"} lg:translate-x-0 lg:flex`}
         style={{
-          background: "rgba(10,15,28,0.98)",
-          borderRight: "1px solid rgba(0,119,255,0.1)",
+          background: "rgba(11,13,17,0.98)",
+          borderRight: "1px solid rgba(22,119,255,0.1)",
           backdropFilter: "blur(30px)",
         }}
       >
         {/* Brand */}
-        <div className="p-6 border-b" style={{ borderColor: "rgba(0,119,255,0.1)" }}>
+        <div className="p-6 border-b" style={{ borderColor: "rgba(22,119,255,0.1)" }}>
           <div className="flex items-center gap-3">
             <div
               className="w-9 h-9 rounded-lg flex items-center justify-center"
-              style={{ background: "linear-gradient(135deg, #0077FF, #00C3FF)" }}
+              style={{ background: "linear-gradient(135deg, #1677FF, #36C5F0)" }}
             >
               <Zap size={18} style={{ color: "white" }} />
             </div>
             <div>
-              <div className="font-bold text-sm" style={{ color: "white", fontFamily: "var(--font-manrope)" }}>
+              <div className="font-bold text-sm" style={{ color: "white", fontFamily: "var(--font-display)" }}>
                 Admin Panel
               </div>
-              <div className="label-tag" style={{ color: "#00C3FF", fontSize: "0.6rem" }}>
+              <div className="label-tag" style={{ color: "#36C5F0", fontSize: "0.6rem" }}>
                 Walid El Bachouri
               </div>
             </div>
@@ -89,25 +89,25 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
                 onClick={() => setSidebarOpen(false)}
                 className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 group"
                 style={{
-                  background: active ? "rgba(0,119,255,0.15)" : "transparent",
-                  border: active ? "1px solid rgba(0,119,255,0.25)" : "1px solid transparent",
-                  color: active ? "white" : "#64748B",
+                  background: active ? "rgba(22,119,255,0.15)" : "transparent",
+                  border: active ? "1px solid rgba(22,119,255,0.25)" : "1px solid transparent",
+                  color: active ? "white" : "#6F7A89",
                 }}
               >
-                <Icon size={16} style={{ color: active ? "#00C3FF" : "#475569", flexShrink: 0 }} />
+                <Icon size={16} style={{ color: active ? "#36C5F0" : "#525C69", flexShrink: 0 }} />
                 <span className="flex-1">{label}</span>
-                {active && <ChevronRight size={12} style={{ color: "#00C3FF" }} />}
+                {active && <ChevronRight size={12} style={{ color: "#36C5F0" }} />}
               </Link>
             );
           })}
         </nav>
 
         {/* User & logout */}
-        <div className="p-4 border-t" style={{ borderColor: "rgba(0,119,255,0.1)" }}>
+        <div className="p-4 border-t" style={{ borderColor: "rgba(22,119,255,0.1)" }}>
           <div className="flex items-center gap-3 px-3 py-2 mb-2">
             <div
               className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold"
-              style={{ background: "linear-gradient(135deg, #0077FF, #00C3FF)", color: "white" }}
+              style={{ background: "linear-gradient(135deg, #1677FF, #36C5F0)", color: "white" }}
             >
               W
             </div>
@@ -119,7 +119,7 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
           <button
             onClick={handleLogout}
             className="flex items-center gap-2 w-full px-3 py-2 rounded-xl text-sm transition-all duration-200 hover:bg-red-500/10"
-            style={{ color: "#64748B" }}
+            style={{ color: "#6F7A89" }}
           >
             <LogOut size={14} />
             Se déconnecter
@@ -150,19 +150,19 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
         <header
           className="sticky top-0 z-20 flex items-center justify-between px-6 h-16"
           style={{
-            background: "rgba(5,13,26,0.9)",
+            background: "rgba(7,9,12,0.9)",
             backdropFilter: "blur(20px)",
-            borderBottom: "1px solid rgba(0,119,255,0.1)",
+            borderBottom: "1px solid rgba(22,119,255,0.1)",
           }}
         >
           <button
             className="lg:hidden w-9 h-9 flex items-center justify-center rounded-lg"
-            style={{ border: "1px solid rgba(0,119,255,0.2)", color: "white" }}
+            style={{ border: "1px solid rgba(22,119,255,0.2)", color: "white" }}
             onClick={() => setSidebarOpen(!sidebarOpen)}
           >
             {sidebarOpen ? <X size={16} /> : <Menu size={16} />}
           </button>
-          <div className="flex items-center gap-2" style={{ color: "#475569" }}>
+          <div className="flex items-center gap-2" style={{ color: "#525C69" }}>
             <Settings size={14} />
             <span className="text-sm">Administration</span>
           </div>

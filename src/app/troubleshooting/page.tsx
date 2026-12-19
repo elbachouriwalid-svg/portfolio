@@ -120,18 +120,18 @@ export default function TroubleshootingPage() {
   });
 
   return (
-    <div style={{ background: "var(--color-bg-primary)" }}>
+    <div>
       {/* Hero */}
       <section className="relative pt-32 pb-16 overflow-hidden">
         <div className="absolute inset-0 industrial-grid opacity-30" />
         <ParticleField count={30} />
         <div className="container-portfolio relative z-10">
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
-            <div className="label-tag mb-4" style={{ color: "#FF6B00" }}>◆ BASE DE DONNÉES MAINTENANCE</div>
-            <h1 className="heading-hero mb-4" style={{ color: "white", fontFamily: "var(--font-manrope)" }}>
+            <div className="label-tag mb-4" style={{ color: "#FF6A1A" }}>◆ BASE DE DONNÉES MAINTENANCE</div>
+            <h1 className="heading-hero mb-4" style={{ color: "white", fontFamily: "var(--font-display)" }}>
               Troubleshooting
             </h1>
-            <p className="text-lg max-w-2xl" style={{ color: "#64748B" }}>
+            <p className="text-lg max-w-2xl" style={{ color: "#8B96A5" }}>
               Interventions techniques documentées — diagnostic, causes racines, solutions implémentées.
             </p>
           </motion.div>
@@ -139,7 +139,7 @@ export default function TroubleshootingPage() {
       </section>
 
       {/* Filters */}
-      <section className="sticky top-16 z-30 py-4" style={{ background: "rgba(5,13,26,0.9)", backdropFilter: "blur(20px)", borderBottom: "1px solid rgba(0,119,255,0.1)" }}>
+      <section className="sticky top-16 z-30 py-4" style={{ background: "rgba(7,9,12,0.95)", borderBottom: "1px solid rgba(90,169,255,0.1)" }}>
         <div className="container-portfolio">
           <div className="flex flex-wrap gap-4 items-center">
             {[
@@ -149,7 +149,7 @@ export default function TroubleshootingPage() {
               { label: "Statut", options: STATUSES, value: selectedStatus, set: setSelectedStatus },
             ].map(({ label, options, value, set }) => (
               <div key={label} className="flex items-center gap-2">
-                <span className="label-tag text-xs" style={{ color: "#475569" }}>{label}:</span>
+                <span className="label-tag text-xs" style={{ color: "#6F7A89" }}>{label}:</span>
                 <div className="flex gap-1 flex-wrap">
                   {options.map((opt) => (
                     <button
@@ -157,9 +157,9 @@ export default function TroubleshootingPage() {
                       onClick={() => set(opt)}
                       className="px-3 py-1 rounded-lg text-xs font-medium transition-all duration-200"
                       style={{
-                        background: value === opt ? "rgba(0,119,255,0.2)" : "transparent",
-                        border: `1px solid ${value === opt ? "rgba(0,119,255,0.5)" : "rgba(255,255,255,0.05)"}`,
-                        color: value === opt ? "#00C3FF" : "#475569",
+                        background: value === opt ? "rgba(90,169,255,0.2)" : "transparent",
+                        border: `1px solid ${value === opt ? "rgba(90,169,255,0.5)" : "rgba(255,255,255,0.05)"}`,
+                        color: value === opt ? "#36C5F0" : "#6F7A89",
                       }}
                     >
                       {opt}
@@ -175,7 +175,7 @@ export default function TroubleshootingPage() {
       {/* Grid */}
       <section className="section-pad">
         <div className="container-portfolio">
-          <div className="label-tag mb-6" style={{ color: "#475569" }}>
+          <div className="label-tag mb-6" style={{ color: "#6F7A89" }}>
             {filtered.length} intervention{filtered.length > 1 ? "s" : ""} trouvée{filtered.length > 1 ? "s" : ""}
           </div>
           <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-4">
@@ -190,8 +190,8 @@ export default function TroubleshootingPage() {
                   transition={{ delay: i * 0.05, duration: 0.4 }}
                   className="p-5 rounded-2xl card-hover cursor-pointer group"
                   style={{
-                    background: "rgba(13,21,37,0.7)",
-                    border: "1px solid rgba(0,119,255,0.12)",
+                    background: "rgba(13,16,21,0.7)",
+                    border: "1px solid rgba(90,169,255,0.12)",
                   }}
                   onClick={() => setOpenIncident(inc)}
                 >
@@ -216,7 +216,7 @@ export default function TroubleshootingPage() {
                       <IndustrialBadge>{inc.domain}</IndustrialBadge>
                       <IndustrialBadge>{inc.site}</IndustrialBadge>
                     </div>
-                    <div className="flex items-center gap-1.5" style={{ color: "#475569" }}>
+                    <div className="flex items-center gap-1.5" style={{ color: "#6F7A89" }}>
                       <Clock size={12} />
                       <span className="text-xs">{inc.downtime} min</span>
                     </div>
@@ -224,7 +224,7 @@ export default function TroubleshootingPage() {
 
                   <div
                     className="mt-3 pt-3 flex items-center gap-1 text-xs font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                    style={{ borderTop: "1px solid rgba(0,119,255,0.1)", color: "#0077FF" }}
+                    style={{ borderTop: "1px solid rgba(90,169,255,0.1)", color: "#5AA9FF" }}
                   >
                     Voir le détail <ChevronRight size={12} />
                   </div>
@@ -244,7 +244,7 @@ export default function TroubleshootingPage() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               className="fixed inset-0 z-50"
-              style={{ background: "rgba(0,0,0,0.7)", backdropFilter: "blur(8px)" }}
+              style={{ background: "rgba(0,0,0,0.78)" }}
               onClick={() => setOpenIncident(null)}
             />
             <motion.div
@@ -254,18 +254,16 @@ export default function TroubleshootingPage() {
               transition={{ type: "spring", stiffness: 300, damping: 30 }}
               className="fixed inset-x-4 top-20 bottom-8 md:inset-x-auto md:left-1/2 md:-translate-x-1/2 md:w-full md:max-w-3xl z-50 overflow-y-auto rounded-2xl"
               style={{
-                background: "rgba(10,15,28,0.98)",
-                border: "1px solid rgba(0,119,255,0.25)",
-                backdropFilter: "blur(40px)",
+                background: "rgba(11,13,17,0.98)",
+                border: "1px solid rgba(90,169,255,0.25)",
               }}
             >
               {/* Header */}
               <div
                 className="sticky top-0 flex items-start justify-between p-6 gap-4"
                 style={{
-                  background: "rgba(10,15,28,0.95)",
-                  borderBottom: "1px solid rgba(0,119,255,0.1)",
-                  backdropFilter: "blur(20px)",
+                  background: "rgba(11,13,17,0.95)",
+                  borderBottom: "1px solid rgba(90,169,255,0.1)",
                 }}
               >
                 <div className="flex-1">
@@ -279,14 +277,14 @@ export default function TroubleshootingPage() {
                     <IndustrialBadge>{openIncident.domain}</IndustrialBadge>
                     <IndustrialBadge>{openIncident.site}</IndustrialBadge>
                   </div>
-                  <h2 className="heading-md" style={{ color: "white", fontFamily: "var(--font-manrope)" }}>
+                  <h2 className="heading-md" style={{ color: "white", fontFamily: "var(--font-display)" }}>
                     {openIncident.title_fr}
                   </h2>
                 </div>
                 <button
                   onClick={() => setOpenIncident(null)}
                   className="w-9 h-9 flex items-center justify-center rounded-xl transition-all duration-200 flex-shrink-0"
-                  style={{ background: "rgba(255,255,255,0.05)", color: "#64748B" }}
+                  style={{ background: "rgba(255,255,255,0.05)", color: "#8B96A5" }}
                 >
                   <X size={16} />
                 </button>
@@ -297,11 +295,11 @@ export default function TroubleshootingPage() {
                 {/* Downtime */}
                 <div
                   className="flex items-center gap-3 p-4 rounded-xl"
-                  style={{ background: "rgba(255,107,0,0.08)", border: "1px solid rgba(255,107,0,0.2)" }}
+                  style={{ background: "rgba(255,106,26,0.08)", border: "1px solid rgba(255,106,26,0.2)" }}
                 >
-                  <Clock size={20} style={{ color: "#FF6B00", flexShrink: 0 }} />
+                  <Clock size={20} style={{ color: "#FF6A1A", flexShrink: 0 }} />
                   <div>
-                    <div className="label-tag mb-0.5" style={{ color: "#FF6B00" }}>TEMPS D'ARRÊT</div>
+                    <div className="label-tag mb-0.5" style={{ color: "#FF6A1A" }}>TEMPS D'ARRÊT</div>
                     <div className="font-bold text-xl" style={{ color: "white" }}>
                       {openIncident.downtime} minutes
                     </div>
@@ -310,15 +308,15 @@ export default function TroubleshootingPage() {
 
                 {[
                   { icon: AlertTriangle, label: "SYMPTÔMES OBSERVÉS", color: "#EF4444", content: openIncident.symptoms_fr },
-                  { icon: Wrench, label: "CAUSE RACINE IDENTIFIÉE", color: "#F97316", content: openIncident.root_cause_fr },
-                  { icon: Wrench, label: "SOLUTION IMPLÉMENTÉE", color: "#22D3EE", content: openIncident.solution_fr },
+                  { icon: Wrench, label: "CAUSE RACINE IDENTIFIÉE", color: "#FF8A3D", content: openIncident.root_cause_fr },
+                  { icon: Wrench, label: "SOLUTION IMPLÉMENTÉE", color: "#2DD4BF", content: openIncident.solution_fr },
                   { icon: BookOpen, label: "LEÇONS APPRISES", color: "#22C55E", content: openIncident.lessons_fr },
                 ].map(({ icon: Icon, label, color, content }) => (
                   <div
                     key={label}
                     className="p-5 rounded-xl"
                     style={{
-                      background: "rgba(13,21,37,0.6)",
+                      background: "rgba(13,16,21,0.6)",
                       border: `1px solid ${color}22`,
                     }}
                   >

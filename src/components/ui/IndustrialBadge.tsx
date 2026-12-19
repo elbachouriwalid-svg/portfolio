@@ -16,7 +16,7 @@ export function IndustrialBadge({ children, variant = "default", value = "", cla
   return (
     <span
       className={cn(
-        "inline-flex items-center px-2.5 py-0.5 rounded-full label-tag",
+        "inline-flex items-center px-2 py-0.5 rounded-[4px] label-tag",
         cls,
         className
       )}

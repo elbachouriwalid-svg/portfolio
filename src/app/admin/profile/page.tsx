@@ -32,7 +32,7 @@ const DEFAULTS: ProfileData = {
 };
 
 const TA = "w-full px-4 py-3 rounded-xl text-sm outline-none resize-none";
-const IS = { background: "rgba(5,13,26,0.8)", border: "1px solid rgba(0,119,255,0.2)", color: "white", lineHeight: 1.7 };
+const IS = { background: "rgba(7,9,12,0.8)", border: "1px solid rgba(22,119,255,0.2)", color: "white", lineHeight: 1.7 };
 
 export default function AdminProfilePage() {
   const [form, setForm] = useState<ProfileData>(DEFAULTS);
@@ -81,17 +81,17 @@ export default function AdminProfilePage() {
     <AdminLayout>
       <div className="max-w-3xl mx-auto">
         <div className="mb-8">
-          <div className="label-tag mb-2" style={{ color: "#0077FF" }}>◆ GESTION</div>
-          <h1 className="heading-xl" style={{ color: "white", fontFamily: "var(--font-manrope)" }}>Profil & Contact</h1>
+          <div className="label-tag mb-2" style={{ color: "#1677FF" }}>◆ GESTION</div>
+          <h1 className="heading-xl" style={{ color: "white", fontFamily: "var(--font-display)" }}>Profil & Contact</h1>
         </div>
 
         <div className="space-y-6">
           {/* Portrait */}
-          <div className="p-6 rounded-2xl" style={{ background: "rgba(13,21,37,0.8)", border: "1px solid rgba(0,119,255,0.15)" }}>
+          <div className="p-6 rounded-2xl" style={{ background: "rgba(13,16,21,0.8)", border: "1px solid rgba(22,119,255,0.15)" }}>
             <div className="flex items-center gap-2 mb-5">
               <Upload size={18} style={{ color: "#22C55E" }} />
-              <h2 className="font-bold" style={{ color: "white", fontFamily: "var(--font-manrope)" }}>Photo Portrait</h2>
-              <span className="label-tag ml-2" style={{ color: "#475569" }}>Apparaît dans le héro de la page d&apos;accueil</span>
+              <h2 className="font-bold" style={{ color: "white", fontFamily: "var(--font-display)" }}>Photo Portrait</h2>
+              <span className="label-tag ml-2" style={{ color: "#525C69" }}>Apparaît dans le héro de la page d&apos;accueil</span>
             </div>
 
             <FileUpload
@@ -109,46 +109,46 @@ export default function AdminProfilePage() {
           </div>
 
           {/* Vision */}
-          <div className="p-6 rounded-2xl" style={{ background: "rgba(13,21,37,0.8)", border: "1px solid rgba(0,119,255,0.15)" }}>
+          <div className="p-6 rounded-2xl" style={{ background: "rgba(13,16,21,0.8)", border: "1px solid rgba(22,119,255,0.15)" }}>
             <div className="flex items-center gap-2 mb-5">
-              <Eye size={18} style={{ color: "#0077FF" }} />
-              <h2 className="font-bold" style={{ color: "white", fontFamily: "var(--font-manrope)" }}>Vision Professionnelle</h2>
+              <Eye size={18} style={{ color: "#1677FF" }} />
+              <h2 className="font-bold" style={{ color: "white", fontFamily: "var(--font-display)" }}>Vision Professionnelle</h2>
             </div>
             <div className="space-y-4">
               <div>
-                <label className="label-tag block mb-2" style={{ color: "#475569" }}>VISION (FRANÇAIS)</label>
+                <label className="label-tag block mb-2" style={{ color: "#525C69" }}>VISION (FRANÇAIS)</label>
                 <textarea rows={5} className={TA} style={IS} value={form.vision_fr} onChange={(e) => setForm({ ...form, vision_fr: e.target.value })} />
               </div>
               <div>
-                <label className="label-tag block mb-2" style={{ color: "#475569" }}>VISION (ENGLISH)</label>
+                <label className="label-tag block mb-2" style={{ color: "#525C69" }}>VISION (ENGLISH)</label>
                 <textarea rows={5} className={TA} style={IS} value={form.vision_en} onChange={(e) => setForm({ ...form, vision_en: e.target.value })} />
               </div>
             </div>
           </div>
 
           {/* Objectives */}
-          <div className="p-6 rounded-2xl" style={{ background: "rgba(13,21,37,0.8)", border: "1px solid rgba(0,119,255,0.15)" }}>
+          <div className="p-6 rounded-2xl" style={{ background: "rgba(13,16,21,0.8)", border: "1px solid rgba(22,119,255,0.15)" }}>
             <div className="flex items-center gap-2 mb-5">
-              <Target size={18} style={{ color: "#FF6B00" }} />
-              <h2 className="font-bold" style={{ color: "white", fontFamily: "var(--font-manrope)" }}>Objectifs</h2>
+              <Target size={18} style={{ color: "#1677FF" }} />
+              <h2 className="font-bold" style={{ color: "white", fontFamily: "var(--font-display)" }}>Objectifs</h2>
             </div>
             <div className="space-y-4">
               <div>
-                <label className="label-tag block mb-2" style={{ color: "#475569" }}>OBJECTIFS (FRANÇAIS)</label>
+                <label className="label-tag block mb-2" style={{ color: "#525C69" }}>OBJECTIFS (FRANÇAIS)</label>
                 <textarea rows={3} className={TA} style={{ ...IS, lineHeight: 1.6 }} value={form.objectives_fr} onChange={(e) => setForm({ ...form, objectives_fr: e.target.value })} />
               </div>
               <div>
-                <label className="label-tag block mb-2" style={{ color: "#475569" }}>OBJECTIVES (ENGLISH)</label>
+                <label className="label-tag block mb-2" style={{ color: "#525C69" }}>OBJECTIVES (ENGLISH)</label>
                 <textarea rows={3} className={TA} style={{ ...IS, lineHeight: 1.6 }} value={form.objectives_en} onChange={(e) => setForm({ ...form, objectives_en: e.target.value })} />
               </div>
             </div>
           </div>
 
           {/* Contact */}
-          <div className="p-6 rounded-2xl" style={{ background: "rgba(13,21,37,0.8)", border: "1px solid rgba(0,119,255,0.15)" }}>
+          <div className="p-6 rounded-2xl" style={{ background: "rgba(13,16,21,0.8)", border: "1px solid rgba(22,119,255,0.15)" }}>
             <div className="flex items-center gap-2 mb-5">
-              <User size={18} style={{ color: "#00C3FF" }} />
-              <h2 className="font-bold" style={{ color: "white", fontFamily: "var(--font-manrope)" }}>Informations de Contact</h2>
+              <User size={18} style={{ color: "#36C5F0" }} />
+              <h2 className="font-bold" style={{ color: "white", fontFamily: "var(--font-display)" }}>Informations de Contact</h2>
             </div>
             <div className="grid sm:grid-cols-2 gap-4">
               {[
@@ -158,11 +158,11 @@ export default function AdminProfilePage() {
                 { key: "location", label: "LOCALISATION", icon: MapPin },
               ].map(({ key, label, icon: Icon }) => (
                 <div key={key}>
-                  <label className="label-tag flex items-center gap-1.5 mb-2" style={{ color: "#475569" }}>
+                  <label className="label-tag flex items-center gap-1.5 mb-2" style={{ color: "#525C69" }}>
                     <Icon size={11} /> {label}
                   </label>
                   <input className="w-full px-4 py-2.5 rounded-xl text-sm outline-none"
-                    style={{ background: "rgba(5,13,26,0.8)", border: "1px solid rgba(0,119,255,0.2)", color: "white" }}
+                    style={{ background: "rgba(7,9,12,0.8)", border: "1px solid rgba(22,119,255,0.2)", color: "white" }}
                     value={form[key as keyof ProfileData]}
                     onChange={(e) => setForm({ ...form, [key]: e.target.value })} />
                 </div>
@@ -176,7 +176,7 @@ export default function AdminProfilePage() {
             onClick={handleSave} disabled={saving}
             className="flex items-center gap-2 px-8 py-3 rounded-xl font-semibold text-sm disabled:opacity-60"
             style={{
-              background: status === "success" ? "rgba(34,197,94,0.2)" : status === "error" ? "rgba(239,68,68,0.2)" : "linear-gradient(135deg, #0077FF, #00C3FF)",
+              background: status === "success" ? "rgba(34,197,94,0.2)" : status === "error" ? "rgba(239,68,68,0.2)" : "linear-gradient(135deg, #1677FF, #36C5F0)",
               border: status === "success" ? "1px solid rgba(34,197,94,0.4)" : status === "error" ? "1px solid rgba(239,68,68,0.4)" : "none",
               color: status === "success" ? "#22C55E" : status === "error" ? "#EF4444" : "white",
             }}

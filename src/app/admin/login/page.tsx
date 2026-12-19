@@ -36,7 +36,7 @@ export default function AdminLoginPage() {
       <div className="absolute inset-0 industrial-grid opacity-30" />
       <div
         className="absolute inset-0 pointer-events-none"
-        style={{ background: "radial-gradient(ellipse 60% 60% at 50% 50%, rgba(0,119,255,0.06) 0%, transparent 70%)" }}
+        style={{ background: "radial-gradient(ellipse 60% 60% at 50% 50%, rgba(22,119,255,0.06) 0%, transparent 70%)" }}
       />
 
       <motion.div
@@ -49,24 +49,24 @@ export default function AdminLoginPage() {
         <div className="text-center mb-8">
           <div
             className="inline-flex items-center justify-center w-14 h-14 rounded-2xl mb-4"
-            style={{ background: "linear-gradient(135deg, #0077FF, #00C3FF)", boxShadow: "0 0 30px rgba(0,119,255,0.4)" }}
+            style={{ background: "linear-gradient(135deg, #1677FF, #36C5F0)", boxShadow: "0 0 30px rgba(22,119,255,0.4)" }}
           >
             <Zap size={26} style={{ color: "white" }} />
           </div>
-          <h1 className="heading-lg mb-1" style={{ color: "white", fontFamily: "var(--font-manrope)" }}>
+          <h1 className="heading-lg mb-1" style={{ color: "white", fontFamily: "var(--font-display)" }}>
             Admin Dashboard
           </h1>
-          <p className="text-sm" style={{ color: "#475569" }}>Accès sécurisé — Walid El Bachouri</p>
+          <p className="text-sm" style={{ color: "#525C69" }}>Accès sécurisé — Walid El Bachouri</p>
         </div>
 
         {/* Form */}
         <div
           className="p-8 rounded-2xl"
-          style={{ background: "rgba(13,21,37,0.8)", border: "1px solid rgba(0,119,255,0.2)", backdropFilter: "blur(20px)" }}
+          style={{ background: "rgba(13,16,21,0.8)", border: "1px solid rgba(22,119,255,0.2)", backdropFilter: "blur(20px)" }}
         >
           <form onSubmit={handleLogin} className="space-y-5">
             <div>
-              <label className="label-tag block mb-2" style={{ color: "#475569" }}>EMAIL</label>
+              <label className="label-tag block mb-2" style={{ color: "#525C69" }}>EMAIL</label>
               <input
                 type="email"
                 value={email}
@@ -74,15 +74,15 @@ export default function AdminLoginPage() {
                 required
                 className="w-full px-4 py-3 rounded-xl outline-none transition-all duration-300 text-sm"
                 style={{
-                  background: "rgba(5,13,26,0.8)",
-                  border: "1px solid rgba(0,119,255,0.2)",
+                  background: "rgba(7,9,12,0.8)",
+                  border: "1px solid rgba(22,119,255,0.2)",
                   color: "white",
                 }}
                 placeholder="admin@email.com"
               />
             </div>
             <div>
-              <label className="label-tag block mb-2" style={{ color: "#475569" }}>MOT DE PASSE</label>
+              <label className="label-tag block mb-2" style={{ color: "#525C69" }}>MOT DE PASSE</label>
               <div className="relative">
                 <input
                   type={showPassword ? "text" : "password"}
@@ -91,8 +91,8 @@ export default function AdminLoginPage() {
                   required
                   className="w-full px-4 py-3 pr-10 rounded-xl outline-none transition-all duration-300 text-sm"
                   style={{
-                    background: "rgba(5,13,26,0.8)",
-                    border: "1px solid rgba(0,119,255,0.2)",
+                    background: "rgba(7,9,12,0.8)",
+                    border: "1px solid rgba(22,119,255,0.2)",
                     color: "white",
                   }}
                   placeholder="••••••••"
@@ -101,7 +101,7 @@ export default function AdminLoginPage() {
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
                   className="absolute right-3 top-1/2 -translate-y-1/2"
-                  style={{ color: "#475569" }}
+                  style={{ color: "#525C69" }}
                 >
                   {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
                 </button>
@@ -122,7 +122,7 @@ export default function AdminLoginPage() {
               type="submit"
               disabled={loading}
               className="w-full py-3 rounded-xl font-semibold text-sm transition-all duration-300 hover:scale-[1.02] disabled:opacity-50"
-              style={{ background: "linear-gradient(135deg, #0077FF, #00C3FF)", color: "white" }}
+              style={{ background: "linear-gradient(135deg, #1677FF, #36C5F0)", color: "white" }}
             >
               {loading ? "Connexion..." : "Se connecter"}
             </button>

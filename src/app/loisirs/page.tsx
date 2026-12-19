@@ -25,12 +25,12 @@ const STATIC_SS = [
   { id: "6", label_fr: "Problem Solving", description_fr: "Diagnostic méthodique et résolution créative des pannes complexes.", icon: "BrainCircuit" },
 ];
 const STATIC_CLUBS = [
-  { id: "1", name_fr: "Club Intelligence & Technologies", role_fr: "Membre actif", description_fr: "Exploration des technologies émergentes : IA industrielle, robotique, IIoT, automatisation avancée. Partage de connaissances et veille technologique collective.", color: "#0077FF", icon: "BrainCircuit" },
-  { id: "2", name_fr: "Activités Éducatives", role_fr: "Participant", description_fr: "Implication dans des activités de transmission des savoirs techniques. Support aux étudiants et partage d'expérience terrain.", color: "#00C3FF", icon: "BookOpen" },
+  { id: "1", name_fr: "Club Intelligence & Technologies", role_fr: "Membre actif", description_fr: "Exploration des technologies émergentes : IA industrielle, robotique, IIoT, automatisation avancée. Partage de connaissances et veille technologique collective.", color: "#5AA9FF", icon: "BrainCircuit" },
+  { id: "2", name_fr: "Activités Éducatives", role_fr: "Participant", description_fr: "Implication dans des activités de transmission des savoirs techniques. Support aux étudiants et partage d'expérience terrain.", color: "#36C5F0", icon: "BookOpen" },
 ];
 const STATIC_SPORTS = [
-  { id: "1", name_fr: "Athlétisme", description_fr: "Course de fond et sprint. Discipline et dépassement de soi.", color: "#FF6B00", icon: "Dumbbell" },
-  { id: "2", name_fr: "Natation", description_fr: "Endurance et maîtrise technique. Sport complet pour l'équilibre physique.", color: "#00C3FF", icon: "Waves" },
+  { id: "1", name_fr: "Athlétisme", description_fr: "Course de fond et sprint. Discipline et dépassement de soi.", color: "#FF6A1A", icon: "Dumbbell" },
+  { id: "2", name_fr: "Natation", description_fr: "Endurance et maîtrise technique. Sport complet pour l'équilibre physique.", color: "#36C5F0", icon: "Waves" },
 ];
 
 export default function LoisIrsPage() {
@@ -46,16 +46,16 @@ export default function LoisIrsPage() {
   }, []);
 
   return (
-    <div style={{ background: "var(--color-bg-primary)" }}>
+    <div>
       {/* Hero */}
       <section className="relative pt-32 pb-16 overflow-hidden">
         <div className="absolute inset-0 industrial-grid opacity-20" />
         <ParticleField count={20} />
         <div className="container-portfolio relative z-10">
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
-            <div className="label-tag mb-4" style={{ color: "#0077FF" }}>◆ DIMENSION HUMAINE</div>
-            <h1 className="heading-hero mb-4" style={{ color: "white", fontFamily: "var(--font-manrope)" }}>Loisirs & Soft Skills</h1>
-            <p className="text-lg max-w-2xl" style={{ color: "#64748B" }}>L&apos;excellence technique naît aussi d&apos;un équilibre humain solide.</p>
+            <div className="label-tag mb-4" style={{ color: "#FF8A3D" }}>◆ DIMENSION HUMAINE</div>
+            <h1 className="heading-hero mb-4" style={{ color: "white", fontFamily: "var(--font-display)" }}>Loisirs & Soft Skills</h1>
+            <p className="text-lg max-w-2xl" style={{ color: "#8B96A5" }}>L&apos;excellence technique naît aussi d&apos;un équilibre humain solide.</p>
           </motion.div>
         </div>
       </section>
@@ -63,19 +63,19 @@ export default function LoisIrsPage() {
       {/* Soft Skills */}
       <section className="section-pad">
         <div className="container-portfolio">
-          <div className="label-tag mb-3" style={{ color: "#0077FF" }}>◆ COMPÉTENCES RELATIONNELLES</div>
-          <h2 className="heading-xl mb-10" style={{ color: "white", fontFamily: "var(--font-manrope)" }}>Soft Skills</h2>
+          <div className="label-tag mb-3" style={{ color: "#FF8A3D" }}>◆ COMPÉTENCES RELATIONNELLES</div>
+          <h2 className="heading-xl mb-10" style={{ color: "white", fontFamily: "var(--font-display)" }}>Soft Skills</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {softSkills.map((s, i) => (
               <motion.div key={s.id} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
                 transition={{ delay: i * 0.08, duration: 0.6 }} whileHover={{ y: -4, scale: 1.01 }}
-                className="p-6 rounded-2xl" style={{ background: "rgba(13,21,37,0.7)", border: "1px solid rgba(0,119,255,0.12)" }}>
+                className="p-6 rounded-2xl" style={{ background: "rgba(13,16,21,0.7)", border: "1px solid rgba(90,169,255,0.12)" }}>
                 <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-4"
-                  style={{ background: "rgba(0,119,255,0.1)", border: "1px solid rgba(0,119,255,0.2)" }}>
-                  <Icon name={s.icon} size={22} style={{ color: "#00C3FF" }} />
+                  style={{ background: "rgba(90,169,255,0.1)", border: "1px solid rgba(90,169,255,0.2)" }}>
+                  <Icon name={s.icon} size={22} style={{ color: "#36C5F0" }} />
                 </div>
-                <h3 className="font-bold mb-2" style={{ color: "white", fontFamily: "var(--font-manrope)" }}>{s.label_fr}</h3>
-                <p className="text-sm leading-relaxed" style={{ color: "#64748B" }}>{s.description_fr}</p>
+                <h3 className="font-bold mb-2" style={{ color: "white", fontFamily: "var(--font-display)" }}>{s.label_fr}</h3>
+                <p className="text-sm leading-relaxed" style={{ color: "#8B96A5" }}>{s.description_fr}</p>
               </motion.div>
             ))}
           </div>
@@ -85,8 +85,8 @@ export default function LoisIrsPage() {
       {/* Clubs */}
       <section className="section-pad" style={{ background: "rgba(0,0,0,0.2)" }}>
         <div className="container-portfolio">
-          <div className="label-tag mb-3" style={{ color: "#00C3FF" }}>◆ ENGAGEMENT</div>
-          <h2 className="heading-xl mb-10" style={{ color: "white", fontFamily: "var(--font-manrope)" }}>Clubs & Associations</h2>
+          <div className="label-tag mb-3" style={{ color: "#FF8A3D" }}>◆ ENGAGEMENT</div>
+          <h2 className="heading-xl mb-10" style={{ color: "white", fontFamily: "var(--font-display)" }}>Clubs & Associations</h2>
           <div className="grid md:grid-cols-2 gap-6">
             {clubs.map((club, i) => (
               <motion.div key={club.id} initial={{ opacity: 0, x: i % 2 === 0 ? -20 : 20 }}
@@ -99,11 +99,11 @@ export default function LoisIrsPage() {
                     <Icon name={club.icon} size={22} style={{ color: club.color }} />
                   </div>
                   <div>
-                    <h3 className="font-bold" style={{ color: "white", fontFamily: "var(--font-manrope)" }}>{club.name_fr}</h3>
+                    <h3 className="font-bold" style={{ color: "white", fontFamily: "var(--font-display)" }}>{club.name_fr}</h3>
                     <div className="label-tag" style={{ color: club.color }}>{club.role_fr}</div>
                   </div>
                 </div>
-                <p className="text-sm leading-relaxed" style={{ color: "#64748B" }}>{club.description_fr}</p>
+                <p className="text-sm leading-relaxed" style={{ color: "#8B96A5" }}>{club.description_fr}</p>
               </motion.div>
             ))}
           </div>
@@ -113,8 +113,8 @@ export default function LoisIrsPage() {
       {/* Sports */}
       <section className="section-pad">
         <div className="container-portfolio">
-          <div className="label-tag mb-3" style={{ color: "#FF6B00" }}>◆ SPORTS</div>
-          <h2 className="heading-xl mb-10" style={{ color: "white", fontFamily: "var(--font-manrope)" }}>Activités Sportives</h2>
+          <div className="label-tag mb-3" style={{ color: "#FF6A1A" }}>◆ SPORTS</div>
+          <h2 className="heading-xl mb-10" style={{ color: "white", fontFamily: "var(--font-display)" }}>Activités Sportives</h2>
           <div className="grid md:grid-cols-2 gap-6 max-w-2xl">
             {sports.map((sport, i) => (
               <motion.div key={sport.id} initial={{ opacity: 0, scale: 0.95 }} whileInView={{ opacity: 1, scale: 1 }}
@@ -126,8 +126,8 @@ export default function LoisIrsPage() {
                   <Icon name={sport.icon} size={22} style={{ color: sport.color }} />
                 </div>
                 <div>
-                  <h3 className="font-bold mb-1" style={{ color: "white", fontFamily: "var(--font-manrope)" }}>{sport.name_fr}</h3>
-                  <p className="text-sm" style={{ color: "#64748B" }}>{sport.description_fr}</p>
+                  <h3 className="font-bold mb-1" style={{ color: "white", fontFamily: "var(--font-display)" }}>{sport.name_fr}</h3>
+                  <p className="text-sm" style={{ color: "#8B96A5" }}>{sport.description_fr}</p>
                 </div>
               </motion.div>
             ))}

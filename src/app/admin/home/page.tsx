@@ -29,7 +29,7 @@ const DEFAULTS: HomeContent = {
 };
 
 const TA = "w-full px-4 py-3 rounded-xl text-sm outline-none resize-none";
-const IS = { background: "rgba(5,13,26,0.8)", border: "1px solid rgba(0,119,255,0.2)", color: "white", lineHeight: 1.7 };
+const IS = { background: "rgba(7,9,12,0.8)", border: "1px solid rgba(22,119,255,0.2)", color: "white", lineHeight: 1.7 };
 
 export default function AdminHomePage() {
   const [form, setForm] = useState<HomeContent>(DEFAULTS);
@@ -72,10 +72,10 @@ export default function AdminHomePage() {
   };
 
   const Section = ({ icon: Icon, title, color, children }: { icon: React.ComponentType<{ size?: number; style?: React.CSSProperties }>; title: string; color: string; children: React.ReactNode }) => (
-    <div className="p-6 rounded-2xl" style={{ background: "rgba(13,21,37,0.8)", border: "1px solid rgba(0,119,255,0.15)" }}>
+    <div className="p-6 rounded-2xl" style={{ background: "rgba(13,16,21,0.8)", border: "1px solid rgba(22,119,255,0.15)" }}>
       <div className="flex items-center gap-2 mb-5">
         <Icon size={18} style={{ color }} />
-        <h2 className="font-bold" style={{ color: "white", fontFamily: "var(--font-manrope)" }}>{title}</h2>
+        <h2 className="font-bold" style={{ color: "white", fontFamily: "var(--font-display)" }}>{title}</h2>
       </div>
       {children}
     </div>
@@ -83,7 +83,7 @@ export default function AdminHomePage() {
 
   const Field = ({ label, field, rows = 3 }: { label: string; field: keyof HomeContent; rows?: number }) => (
     <div>
-      <label className="label-tag block mb-2" style={{ color: "#475569" }}>{label}</label>
+      <label className="label-tag block mb-2" style={{ color: "#525C69" }}>{label}</label>
       <textarea rows={rows} className={TA} style={IS}
         value={form[field]} onChange={(e) => setForm({ ...form, [field]: e.target.value })} />
     </div>
@@ -95,16 +95,16 @@ export default function AdminHomePage() {
     <AdminLayout>
       <div className="max-w-3xl mx-auto">
         <div className="mb-8">
-          <div className="label-tag mb-2" style={{ color: "#0077FF" }}>◆ CONTENU</div>
-          <h1 className="heading-xl" style={{ color: "white", fontFamily: "var(--font-manrope)" }}>Contenu Page d&apos;Accueil</h1>
-          <p className="text-sm mt-1" style={{ color: "#475569" }}>
+          <div className="label-tag mb-2" style={{ color: "#1677FF" }}>◆ CONTENU</div>
+          <h1 className="heading-xl" style={{ color: "white", fontFamily: "var(--font-display)" }}>Contenu Page d&apos;Accueil</h1>
+          <p className="text-sm mt-1" style={{ color: "#525C69" }}>
             Tous les textes modifiables ici s&apos;affichent immédiatement sur le site.
           </p>
         </div>
 
         <div className="space-y-6">
           {/* Hero Intro */}
-          <Section icon={Sparkles} title="Introduction Hero (sous le nom)" color="#00C3FF">
+          <Section icon={Sparkles} title="Introduction Hero (sous le nom)" color="#36C5F0">
             <div className="grid sm:grid-cols-2 gap-4">
               <Field label="INTRODUCTION (FRANÇAIS)" field="hero_intro_fr" rows={3} />
               <Field label="INTRODUCTION (ENGLISH)" field="hero_intro_en" rows={3} />
@@ -112,15 +112,15 @@ export default function AdminHomePage() {
           </Section>
 
           {/* Vision */}
-          <Section icon={Eye} title="Vision Professionnelle" color="#0077FF">
+          <Section icon={Eye} title="Vision Professionnelle" color="#1677FF">
             <div className="grid sm:grid-cols-2 gap-4 mb-4">
               <div>
-                <label className="label-tag block mb-2" style={{ color: "#475569" }}>TITRE (FRANÇAIS)</label>
+                <label className="label-tag block mb-2" style={{ color: "#525C69" }}>TITRE (FRANÇAIS)</label>
                 <input className="w-full px-4 py-2.5 rounded-xl text-sm outline-none" style={IS}
                   value={form.vision_title_fr} onChange={(e) => setForm({ ...form, vision_title_fr: e.target.value })} />
               </div>
               <div>
-                <label className="label-tag block mb-2" style={{ color: "#475569" }}>TITLE (ENGLISH)</label>
+                <label className="label-tag block mb-2" style={{ color: "#525C69" }}>TITLE (ENGLISH)</label>
                 <input className="w-full px-4 py-2.5 rounded-xl text-sm outline-none" style={IS}
                   value={form.vision_title_en} onChange={(e) => setForm({ ...form, vision_title_en: e.target.value })} />
               </div>
@@ -132,7 +132,7 @@ export default function AdminHomePage() {
           </Section>
 
           {/* Objectives */}
-          <Section icon={Target} title="Objectifs" color="#FF6B00">
+          <Section icon={Target} title="Objectifs" color="#1677FF">
             <div className="grid sm:grid-cols-2 gap-4">
               <Field label="OBJECTIFS (FRANÇAIS)" field="objectives_fr" rows={3} />
               <Field label="OBJECTIVES (ENGLISH)" field="objectives_en" rows={3} />
@@ -145,7 +145,7 @@ export default function AdminHomePage() {
             onClick={handleSave} disabled={saving}
             className="flex items-center gap-2 px-8 py-3 rounded-xl font-semibold text-sm disabled:opacity-60"
             style={{
-              background: status === "success" ? "rgba(34,197,94,0.2)" : status === "error" ? "rgba(239,68,68,0.2)" : "linear-gradient(135deg, #0077FF, #00C3FF)",
+              background: status === "success" ? "rgba(34,197,94,0.2)" : status === "error" ? "rgba(239,68,68,0.2)" : "linear-gradient(135deg, #1677FF, #36C5F0)",
               border: status === "success" ? "1px solid rgba(34,197,94,0.4)" : status === "error" ? "1px solid rgba(239,68,68,0.4)" : "none",
               color: status === "success" ? "#22C55E" : status === "error" ? "#EF4444" : "white",
             }}

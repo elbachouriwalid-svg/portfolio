@@ -11,6 +11,21 @@ const BOOT_SEQUENCE = [
   { id: "identity", label: "INDUSTRIAL IDENTITY", delay: 2400 },
 ];
 
+/** Spur-gear outline used as the boot spinner. */
+function gearPath(z: number, rRoot: number, rTip: number) {
+  const step = (Math.PI * 2) / z;
+  let d = "";
+  for (let i = 0; i < z; i++) {
+    const a = i * step;
+    ([[rRoot, a], [rTip, a + step * 0.2], [rTip, a + step * 0.4], [rRoot, a + step * 0.6]] as const).forEach(([r, ang], k) => {
+      d += `${i === 0 && k === 0 ? "M" : "L"}${(50 + Math.cos(ang) * r).toFixed(2)} ${(50 + Math.sin(ang) * r).toFixed(2)} `;
+    });
+  }
+  return d + "Z";
+}
+const GEAR_A = gearPath(16, 38, 46);
+const GEAR_B = gearPath(10, 22, 30);
+
 export function IndustrialLoader() {
   const [visible, setVisible] = useState(true);
   const [phase, setPhase] = useState(0);
@@ -24,16 +39,18 @@ export function IndustrialLoader() {
       return;
     }
 
+    const timers: ReturnType<typeof setTimeout>[] = [];
     BOOT_SEQUENCE.forEach((item, i) => {
-      setTimeout(() => setPhase(i + 1), item.delay);
+      timers.push(setTimeout(() => setPhase(i + 1), item.delay));
     });
 
-    setTimeout(() => setAccessGranted(true), 2900);
-    setTimeout(() => {
+    timers.push(setTimeout(() => setAccessGranted(true), 2900));
+    timers.push(setTimeout(() => {
       setVisible(false);
       setLoaderDone(true);
       sessionStorage.setItem("loader_done", "1");
-    }, 4200);
+    }, 4200));
+    return () => timers.forEach(clearTimeout);
   }, [setLoaderDone]);
 
   return (
@@ -44,63 +61,68 @@ export function IndustrialLoader() {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, transition: { duration: 0.8, ease: "easeInOut" } }}
           className="fixed inset-0 z-[9999] flex items-center justify-center overflow-hidden"
-          style={{ background: "#050D1A" }}
+          style={{ background: "#07090C" }}
         >
-          {/* Animated background grid */}
+          {/* Blueprint grid */}
           <div
-            className="absolute inset-0 industrial-grid opacity-30"
-            style={{ backgroundSize: "40px 40px" }}
+            className="absolute inset-0 industrial-grid opacity-60"
+            style={{ backgroundSize: "40px 40px", maskImage: "radial-gradient(ellipse at center, #000 20%, transparent 75%)", WebkitMaskImage: "radial-gradient(ellipse at center, #000 20%, transparent 75%)" }}
           />
 
-          {/* Glow orbs */}
+          {/* Warm core glow */}
           <div
-            className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full pointer-events-none"
-            style={{
-              background: "radial-gradient(circle, rgba(0,119,255,0.12) 0%, transparent 70%)",
-              animation: "glow-pulse 3s ease-in-out infinite",
-            }}
-          />
-          <div
-            className="absolute bottom-1/4 right-1/4 w-64 h-64 rounded-full pointer-events-none"
-            style={{
-              background: "radial-gradient(circle, rgba(0,195,255,0.08) 0%, transparent 70%)",
-              animation: "glow-pulse 4s ease-in-out infinite 1s",
-            }}
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[520px] rounded-full pointer-events-none"
+            style={{ background: "radial-gradient(circle, rgba(22,119,255,0.12) 0%, transparent 65%)" }}
           />
 
           {/* Scan line */}
           <div
             className="absolute left-0 right-0 h-px pointer-events-none"
             style={{
-              background: "linear-gradient(90deg, transparent, rgba(0,195,255,0.4), transparent)",
+              background: "linear-gradient(90deg, transparent, rgba(54,197,240,0.45), transparent)",
               animation: "scan 6s linear infinite",
             }}
           />
 
           {/* Main content */}
-          <div className="relative z-10 text-center px-8 max-w-lg w-full">
+          <div className="relative z-10 text-center px-6 max-w-lg w-full">
+            {/* Gear spinner */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.6 }}
+              className="relative mx-auto mb-6 w-24 h-20"
+              aria-hidden
+            >
+              <svg viewBox="0 0 100 100" className="absolute left-0 top-0 w-16 h-16" style={{ animation: "spin-slow 6s linear infinite" }}>
+                <path d={GEAR_A} fill="none" stroke="#FF6A1A" strokeWidth="2" />
+                <circle cx="50" cy="50" r="12" fill="none" stroke="#FF6A1A" strokeWidth="2" />
+              </svg>
+              <svg viewBox="0 0 100 100" className="absolute right-0 bottom-0 w-11 h-11" style={{ animation: "spin-slow 3.75s linear infinite reverse" }}>
+                <path d={GEAR_B} fill="none" stroke="#36C5F0" strokeWidth="2.5" />
+                <circle cx="50" cy="50" r="8" fill="none" stroke="#36C5F0" strokeWidth="2.5" />
+              </svg>
+            </motion.div>
+
             {/* Logo / Brand */}
             <motion.div
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="mb-10"
+              className="mb-8"
             >
               <div
-                className="inline-flex items-center gap-3 mb-4 px-4 py-2 rounded-full"
-                style={{ border: "1px solid rgba(0,119,255,0.3)", background: "rgba(0,119,255,0.05)" }}
+                className="inline-flex items-center gap-3 mb-4 px-3.5 py-1.5"
+                style={{ borderRadius: 6, border: "1px solid rgba(22,119,255,0.3)", background: "rgba(22,119,255,0.06)" }}
               >
-                <div
-                  className="w-2 h-2 rounded-full"
-                  style={{ background: "#0077FF", animation: "glow-pulse 1.5s ease-in-out infinite" }}
-                />
-                <span className="label-tag" style={{ color: "#00C3FF" }}>
+                <span className="led led--orange" />
+                <span className="label-tag" style={{ color: "#FF8A3D" }}>
                   INDUSTRIAL IDENTITY PLATFORM
                 </span>
               </div>
               <h1
                 className="heading-lg"
-                style={{ fontFamily: "var(--font-manrope, Manrope)", color: "white" }}
+                style={{ fontFamily: "var(--font-display)", color: "#F4F6F8", letterSpacing: "0.04em" }}
               >
                 WALID EL BACHOURI
               </h1>
@@ -111,18 +133,15 @@ export function IndustrialLoader() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.3, duration: 0.5 }}
-              className="mb-8 text-left"
+              className="mb-7 text-left hud-corners"
               style={{
-                background: "rgba(0,0,0,0.4)",
-                border: "1px solid rgba(0,119,255,0.2)",
-                borderRadius: "12px",
-                padding: "1.5rem",
+                background: "rgba(0,0,0,0.45)",
+                border: "1px solid rgba(163,173,186,0.14)",
+                borderRadius: 8,
+                padding: "1.4rem 1.5rem",
               }}
             >
-              <p
-                className="loader-text mb-4"
-                style={{ color: "#00C3FF", opacity: 0.7, marginBottom: "1rem" }}
-              >
+              <p className="loader-text" style={{ color: "#36C5F0", opacity: 0.8, marginBottom: "1rem" }}>
                 INITIALIZING INDUSTRIAL SYSTEMS...
               </p>
               {BOOT_SEQUENCE.map((item, i) => (
@@ -132,15 +151,13 @@ export function IndustrialLoader() {
                   animate={phase > i ? { opacity: 1, x: 0 } : {}}
                   transition={{ duration: 0.3 }}
                   className="loader-text flex items-center justify-between mb-2"
-                  style={{ color: phase > i ? "#FFFFFF" : "transparent" }}
+                  style={{ color: phase > i ? "#E5E9EE" : "transparent" }}
                 >
-                  <span>{item.label}</span>
-                  <span
-                    style={{
-                      color: "#22D3EE",
-                      fontWeight: 600,
-                    }}
-                  >
+                  <span>
+                    <span style={{ color: "#525C69" }}>{String(i + 1).padStart(2, "0")} › </span>
+                    {item.label}
+                  </span>
+                  <span style={{ color: "#36F59A", fontWeight: 600 }}>
                     {phase > i ? "OK ✓" : "..."}
                   </span>
                 </motion.div>
@@ -150,9 +167,8 @@ export function IndustrialLoader() {
             {/* Progress bar */}
             <div
               style={{
-                height: "2px",
-                background: "rgba(0,119,255,0.15)",
-                borderRadius: "1px",
+                height: "3px",
+                background: "rgba(163,173,186,0.12)",
                 overflow: "hidden",
                 marginBottom: "1.5rem",
               }}
@@ -163,8 +179,8 @@ export function IndustrialLoader() {
                 transition={{ duration: 0.4, ease: "easeOut" }}
                 style={{
                   height: "100%",
-                  background: "linear-gradient(90deg, #0077FF, #00C3FF)",
-                  boxShadow: "0 0 10px rgba(0,195,255,0.6)",
+                  background: "linear-gradient(90deg, #FF6A1A, #1677FF 70%, #36C5F0)",
+                  boxShadow: "0 0 12px rgba(22,119,255,0.7)",
                 }}
               />
             </div>
@@ -176,7 +192,7 @@ export function IndustrialLoader() {
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
                   className="loader-text text-center"
-                  style={{ color: "#22D3EE", letterSpacing: "0.2em", fontSize: "1rem", fontWeight: 700 }}
+                  style={{ color: "#36F59A", letterSpacing: "0.22em", fontSize: "0.95rem", fontWeight: 700 }}
                 >
                   ◆ ACCESS GRANTED ◆
                 </motion.div>

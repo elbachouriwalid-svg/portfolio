@@ -34,21 +34,21 @@ export default function AdminCVPage() {
     <AdminLayout>
       <div className="max-w-2xl mx-auto">
         <div className="mb-8">
-          <div className="label-tag mb-2" style={{ color: "#0077FF" }}>◆ GESTION</div>
-          <h1 className="heading-xl" style={{ color: "white", fontFamily: "var(--font-manrope)" }}>CV & Carte de Visite</h1>
-          <p className="text-sm mt-1" style={{ color: "#475569" }}>
+          <div className="label-tag mb-2" style={{ color: "#1677FF" }}>◆ GESTION</div>
+          <h1 className="heading-xl" style={{ color: "white", fontFamily: "var(--font-display)" }}>CV & Carte de Visite</h1>
+          <p className="text-sm mt-1" style={{ color: "#525C69" }}>
             Les fichiers uploadés remplacent automatiquement les PDF téléchargeables sur le site.
           </p>
         </div>
 
         <div className="space-y-6">
           {/* CV */}
-          <div className="p-6 rounded-2xl" style={{ background: "rgba(13,21,37,0.8)", border: "1px solid rgba(0,119,255,0.15)" }}>
+          <div className="p-6 rounded-2xl" style={{ background: "rgba(13,16,21,0.8)", border: "1px solid rgba(22,119,255,0.15)" }}>
             <div className="flex items-center gap-3 mb-5">
-              <FileText size={18} style={{ color: "#0077FF" }} />
+              <FileText size={18} style={{ color: "#1677FF" }} />
               <div>
-                <h2 className="font-bold" style={{ color: "white", fontFamily: "var(--font-manrope)" }}>Curriculum Vitae</h2>
-                <p className="text-xs" style={{ color: "#475569" }}>PDF téléchargeable sur la page d&apos;accueil · Max 10 MB</p>
+                <h2 className="font-bold" style={{ color: "white", fontFamily: "var(--font-display)" }}>Curriculum Vitae</h2>
+                <p className="text-xs" style={{ color: "#525C69" }}>PDF téléchargeable sur la page d&apos;accueil · Max 10 MB</p>
               </div>
               {cvUrl && <CheckCircle size={16} style={{ color: "#22C55E", marginLeft: "auto" }} />}
             </div>
@@ -61,7 +61,7 @@ export default function AdminCVPage() {
               currentUrl={cvUrl}
               label="Cliquer ou glisser le CV (PDF)"
               hint="Format PDF uniquement · Max 10 MB"
-              accentColor="#0077FF"
+              accentColor="#1677FF"
               onUploadComplete={(url) => {
                 setCvUrl(url);
                 setCvSaved(true);
@@ -70,10 +70,10 @@ export default function AdminCVPage() {
             />
 
             {cvUrl && (
-              <div className="flex items-center gap-3 mt-4 pt-4" style={{ borderTop: "1px solid rgba(0,119,255,0.08)" }}>
+              <div className="flex items-center gap-3 mt-4 pt-4" style={{ borderTop: "1px solid rgba(22,119,255,0.08)" }}>
                 <a href={cvUrl} target="_blank" rel="noopener noreferrer"
                   className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-medium transition-all hover:scale-105"
-                  style={{ background: "rgba(0,119,255,0.1)", border: "1px solid rgba(0,119,255,0.2)", color: "#00C3FF" }}>
+                  style={{ background: "rgba(22,119,255,0.1)", border: "1px solid rgba(22,119,255,0.2)", color: "#36C5F0" }}>
                   <Download size={12} /> Voir le CV actuel
                 </a>
                 {cvSaved && <span className="text-xs" style={{ color: "#22C55E" }}>✓ Mis à jour sur le site</span>}
@@ -82,12 +82,12 @@ export default function AdminCVPage() {
           </div>
 
           {/* Business Card */}
-          <div className="p-6 rounded-2xl" style={{ background: "rgba(13,21,37,0.8)", border: "1px solid rgba(255,107,0,0.15)" }}>
+          <div className="p-6 rounded-2xl" style={{ background: "rgba(13,16,21,0.8)", border: "1px solid rgba(22,119,255,0.15)" }}>
             <div className="flex items-center gap-3 mb-5">
-              <FileText size={18} style={{ color: "#FF6B00" }} />
+              <FileText size={18} style={{ color: "#1677FF" }} />
               <div>
-                <h2 className="font-bold" style={{ color: "white", fontFamily: "var(--font-manrope)" }}>Carte de Visite</h2>
-                <p className="text-xs" style={{ color: "#475569" }}>PDF téléchargeable depuis la carte Contact · Max 5 MB</p>
+                <h2 className="font-bold" style={{ color: "white", fontFamily: "var(--font-display)" }}>Carte de Visite</h2>
+                <p className="text-xs" style={{ color: "#525C69" }}>PDF téléchargeable depuis la carte Contact · Max 5 MB</p>
               </div>
               {cardUrl && <CheckCircle size={16} style={{ color: "#22C55E", marginLeft: "auto" }} />}
             </div>
@@ -100,7 +100,7 @@ export default function AdminCVPage() {
               currentUrl={cardUrl}
               label="Cliquer ou glisser la carte de visite (PDF)"
               hint="Format PDF uniquement · Max 5 MB"
-              accentColor="#FF6B00"
+              accentColor="#1677FF"
               onUploadComplete={(url) => {
                 setCardUrl(url);
                 setCardSaved(true);
@@ -109,10 +109,10 @@ export default function AdminCVPage() {
             />
 
             {cardUrl && (
-              <div className="flex items-center gap-3 mt-4 pt-4" style={{ borderTop: "1px solid rgba(255,107,0,0.08)" }}>
+              <div className="flex items-center gap-3 mt-4 pt-4" style={{ borderTop: "1px solid rgba(22,119,255,0.08)" }}>
                 <a href={cardUrl} target="_blank" rel="noopener noreferrer"
                   className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-medium transition-all hover:scale-105"
-                  style={{ background: "rgba(255,107,0,0.1)", border: "1px solid rgba(255,107,0,0.2)", color: "#FF8C33" }}>
+                  style={{ background: "rgba(22,119,255,0.1)", border: "1px solid rgba(22,119,255,0.2)", color: "#36C5F0" }}>
                   <Download size={12} /> Voir la carte actuelle
                 </a>
                 {cardSaved && <span className="text-xs" style={{ color: "#22C55E" }}>✓ Mis à jour sur le site</span>}
@@ -122,9 +122,9 @@ export default function AdminCVPage() {
 
           {/* Info */}
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }}
-            className="p-4 rounded-xl" style={{ background: "rgba(0,119,255,0.04)", border: "1px solid rgba(0,119,255,0.12)" }}>
-            <p className="text-xs leading-relaxed" style={{ color: "#475569" }}>
-              <strong style={{ color: "#00C3FF" }}>Comment ça fonctionne :</strong> Après l&apos;upload, les visiteurs qui cliquent
+            className="p-4 rounded-xl" style={{ background: "rgba(22,119,255,0.04)", border: "1px solid rgba(22,119,255,0.12)" }}>
+            <p className="text-xs leading-relaxed" style={{ color: "#525C69" }}>
+              <strong style={{ color: "#36C5F0" }}>Comment ça fonctionne :</strong> Après l&apos;upload, les visiteurs qui cliquent
               &quot;Télécharger CV&quot; ou &quot;Carte de visite PDF&quot; sur la page d&apos;accueil reçoivent automatiquement ces fichiers.
             </p>
           </motion.div>

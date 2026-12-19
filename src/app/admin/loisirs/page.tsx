@@ -14,8 +14,8 @@ type IconComponent = React.ComponentType<{ size?: number; style?: React.CSSPrope
 
 const ICONS_SS = ["Users", "MessageSquare", "Shuffle", "Search", "FolderClosed", "BrainCircuit", "Lightbulb", "Shield", "Target"];
 const ICONS_C = ["BrainCircuit", "BookOpen", "Cpu", "Globe", "Zap", "Star"];
-const COLORS = ["#0077FF", "#00C3FF", "#FF6B00", "#22C55E", "#A78BFA", "#F59E0B"];
-const INPUT = { background: "rgba(5,13,26,0.8)", border: "1px solid rgba(0,119,255,0.2)", color: "white" };
+const COLORS = ["#1677FF", "#36C5F0", "#1677FF", "#22C55E", "#A78BFA", "#F59E0B"];
+const INPUT = { background: "rgba(7,9,12,0.8)", border: "1px solid rgba(22,119,255,0.2)", color: "white" };
 
 /* ── Reusable CRUD Section ── */
 function CrudSection<T extends { id: string }>({
@@ -28,11 +28,11 @@ function CrudSection<T extends { id: string }>({
   fields: { key: string; label: string; type?: "text" | "select"; options?: string[]; rows?: number }[];
 }) {
   return (
-    <div className="p-6 rounded-2xl" style={{ background: "rgba(13,21,37,0.8)", border: `1px solid ${color}20` }}>
+    <div className="p-6 rounded-2xl" style={{ background: "rgba(13,16,21,0.8)", border: `1px solid ${color}20` }}>
       <div className="flex items-center justify-between mb-5">
         <div className="flex items-center gap-2">
           <Icon size={18} style={{ color }} />
-          <h2 className="font-bold" style={{ color: "white", fontFamily: "var(--font-manrope)" }}>{title}</h2>
+          <h2 className="font-bold" style={{ color: "white", fontFamily: "var(--font-display)" }}>{title}</h2>
         </div>
         <button onClick={() => { setShowForm(!showForm); setForm(blank); }}
           className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all hover:scale-105"
@@ -43,16 +43,16 @@ function CrudSection<T extends { id: string }>({
 
       {showForm && (
         <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }}
-          className="p-4 rounded-xl mb-4" style={{ background: "rgba(5,13,26,0.8)", border: `1px solid ${color}25` }}>
+          className="p-4 rounded-xl mb-4" style={{ background: "rgba(7,9,12,0.8)", border: `1px solid ${color}25` }}>
           <div className="grid sm:grid-cols-2 gap-3 mb-3">
             {fields.map(({ key, label, type, options, rows }) => (
               <div key={key} className={rows && rows > 1 ? "sm:col-span-2" : ""}>
-                <label className="label-tag block mb-1" style={{ color: "#475569" }}>{label}</label>
+                <label className="label-tag block mb-1" style={{ color: "#525C69" }}>{label}</label>
                 {type === "select" ? (
                   <select className="w-full px-3 py-2 rounded-xl text-sm outline-none" style={INPUT}
                     value={(form as Record<string, unknown>)[key] as string}
                     onChange={(e) => setForm({ ...form, [key]: e.target.value })}>
-                    {options?.map((o) => <option key={o} value={o} style={{ background: "#0A0F1C" }}>{o}</option>)}
+                    {options?.map((o) => <option key={o} value={o} style={{ background: "#07090C" }}>{o}</option>)}
                   </select>
                 ) : rows && rows > 1 ? (
                   <textarea rows={rows} className="w-full px-3 py-2 rounded-xl text-sm outline-none resize-none" style={INPUT}
@@ -74,7 +74,7 @@ function CrudSection<T extends { id: string }>({
             </button>
             <button onClick={() => setShowForm(false)}
               className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm"
-              style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", color: "#64748B" }}>
+              style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", color: "#6F7A89" }}>
               <X size={13} /> Annuler
             </button>
           </div>
@@ -87,7 +87,7 @@ function CrudSection<T extends { id: string }>({
         <div className="space-y-2">
           {items.map((item) => (
             <div key={item.id} className="flex items-center gap-3 p-3 rounded-xl"
-              style={{ background: "rgba(5,13,26,0.5)", border: `1px solid ${color}12` }}>
+              style={{ background: "rgba(7,9,12,0.5)", border: `1px solid ${color}12` }}>
               <div className="w-2 h-2 rounded-full flex-shrink-0" style={{ background: color }} />
               <div className="flex-1 min-w-0">
                 <div className="text-sm font-medium truncate" style={{ color: "white" }}>
@@ -125,8 +125,8 @@ export default function AdminLoisIrsPage() {
 
   /* Forms */
   const [ssForm, setSsForm] = useState<Omit<SoftSkill, "id">>({ label_fr: "", label_en: "", description_fr: "", description_en: "", icon: "Users", sort_order: 0 });
-  const [clubForm, setClubForm] = useState<Omit<Club, "id">>({ name_fr: "", name_en: "", role_fr: "", description_fr: "", color: "#0077FF", icon: "BrainCircuit", sort_order: 0 });
-  const [sportForm, setSportForm] = useState<Omit<Sport, "id">>({ name_fr: "", name_en: "", description_fr: "", color: "#FF6B00", icon: "Dumbbell", sort_order: 0 });
+  const [clubForm, setClubForm] = useState<Omit<Club, "id">>({ name_fr: "", name_en: "", role_fr: "", description_fr: "", color: "#1677FF", icon: "BrainCircuit", sort_order: 0 });
+  const [sportForm, setSportForm] = useState<Omit<Sport, "id">>({ name_fr: "", name_en: "", description_fr: "", color: "#1677FF", icon: "Dumbbell", sort_order: 0 });
   const [ssEditId, setSsEditId] = useState<string | null>(null);
   const [clubEditId, setClubEditId] = useState<string | null>(null);
   const [sportEditId, setSportEditId] = useState<string | null>(null);
@@ -168,7 +168,7 @@ export default function AdminLoisIrsPage() {
     const sb = createClient();
     if (clubEditId) await sb.from("clubs").update({ ...clubForm }).eq("id", clubEditId);
     else await sb.from("clubs").insert({ ...clubForm });
-    await fetchAll(); setClubForm({ name_fr: "", name_en: "", role_fr: "", description_fr: "", color: "#0077FF", icon: "BrainCircuit", sort_order: 0 });
+    await fetchAll(); setClubForm({ name_fr: "", name_en: "", role_fr: "", description_fr: "", color: "#1677FF", icon: "BrainCircuit", sort_order: 0 });
     setClubEditId(null); setClubShowForm(false); setSaving(false);
   };
   const editClub = (c: Club) => { const { id, ...r } = c; setClubForm(r); setClubEditId(id); setClubShowForm(true); };
@@ -180,7 +180,7 @@ export default function AdminLoisIrsPage() {
     const sb = createClient();
     if (sportEditId) await sb.from("sports").update({ ...sportForm }).eq("id", sportEditId);
     else await sb.from("sports").insert({ ...sportForm });
-    await fetchAll(); setSportForm({ name_fr: "", name_en: "", description_fr: "", color: "#FF6B00", icon: "Dumbbell", sort_order: 0 });
+    await fetchAll(); setSportForm({ name_fr: "", name_en: "", description_fr: "", color: "#1677FF", icon: "Dumbbell", sort_order: 0 });
     setSportEditId(null); setSportShowForm(false); setSaving(false);
   };
   const editSport = (s: Sport) => { const { id, ...r } = s; setSportForm(r); setSportEditId(id); setSportShowForm(true); };
@@ -190,14 +190,14 @@ export default function AdminLoisIrsPage() {
     <AdminLayout>
       <div className="max-w-4xl mx-auto">
         <div className="mb-8">
-          <div className="label-tag mb-2" style={{ color: "#0077FF" }}>◆ GESTION</div>
-          <h1 className="heading-xl" style={{ color: "white", fontFamily: "var(--font-manrope)" }}>Loisirs & Soft Skills</h1>
-          <p className="text-sm mt-1" style={{ color: "#475569" }}>Tout le contenu de la page Loisirs est géré ici.</p>
+          <div className="label-tag mb-2" style={{ color: "#1677FF" }}>◆ GESTION</div>
+          <h1 className="heading-xl" style={{ color: "white", fontFamily: "var(--font-display)" }}>Loisirs & Soft Skills</h1>
+          <p className="text-sm mt-1" style={{ color: "#525C69" }}>Tout le contenu de la page Loisirs est géré ici.</p>
         </div>
 
         <div className="space-y-6">
           <CrudSection
-            title="Soft Skills" color="#0077FF" icon={Users}
+            title="Soft Skills" color="#1677FF" icon={Users}
             items={softSkills} loading={loading}
             form={ssForm} setForm={setSsForm as (f: Omit<SoftSkill, "id">) => void}
             blank={{ label_fr: "", label_en: "", description_fr: "", description_en: "", icon: "Users", sort_order: 0 }}
@@ -213,10 +213,10 @@ export default function AdminLoisIrsPage() {
           />
 
           <CrudSection
-            title="Clubs & Associations" color="#00C3FF" icon={BrainCircuit}
+            title="Clubs & Associations" color="#36C5F0" icon={BrainCircuit}
             items={clubs} loading={loading}
             form={clubForm} setForm={setClubForm as (f: Omit<Club, "id">) => void}
-            blank={{ name_fr: "", name_en: "", role_fr: "", description_fr: "", color: "#0077FF", icon: "BrainCircuit", sort_order: 0 }}
+            blank={{ name_fr: "", name_en: "", role_fr: "", description_fr: "", color: "#1677FF", icon: "BrainCircuit", sort_order: 0 }}
             onSave={saveClub} onEdit={editClub} onDelete={deleteClub}
             saving={saving} editId={clubEditId} showForm={clubShowForm} setShowForm={setClubShowForm}
             fields={[
@@ -230,10 +230,10 @@ export default function AdminLoisIrsPage() {
           />
 
           <CrudSection
-            title="Sports" color="#FF6B00" icon={Dumbbell}
+            title="Sports" color="#1677FF" icon={Dumbbell}
             items={sports} loading={loading}
             form={sportForm} setForm={setSportForm as (f: Omit<Sport, "id">) => void}
-            blank={{ name_fr: "", name_en: "", description_fr: "", color: "#FF6B00", icon: "Dumbbell", sort_order: 0 }}
+            blank={{ name_fr: "", name_en: "", description_fr: "", color: "#1677FF", icon: "Dumbbell", sort_order: 0 }}
             onSave={saveSport} onEdit={editSport} onDelete={deleteSport}
             saving={saving} editId={sportEditId} showForm={sportShowForm} setShowForm={setSportShowForm}
             fields={[

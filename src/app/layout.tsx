@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
-import { Inter, Manrope } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Inter, Barlow_Condensed, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { IndustrialLoader } from "@/components/loader/IndustrialLoader";
 import { PageTransition } from "@/components/layout/PageTransition";
+import { IndustrialBackdrop } from "@/components/three/backdrop/IndustrialBackdrop";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -12,11 +13,25 @@ const inter = Inter({
   display: "swap",
 });
 
-const manrope = Manrope({
+/* Display face: condensed industrial grotesque (signage / nameplate feel) */
+const barlow = Barlow_Condensed({
   subsets: ["latin"],
-  variable: "--font-manrope",
+  weight: ["500", "600", "700"],
+  variable: "--font-barlow",
   display: "swap",
 });
+
+/* Technical mono for labels, readouts and the boot sequence */
+const jetbrains = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-jetbrains",
+  display: "swap",
+});
+
+export const viewport: Viewport = {
+  themeColor: "#07090C",
+};
 
 export const metadata: Metadata = {
   title: {
@@ -62,13 +77,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" className={`${inter.variable} ${manrope.variable}`}>
+    <html lang="fr" className={`${inter.variable} ${barlow.variable} ${jetbrains.variable}`}>
       <head>
-        <meta name="theme-color" content="#050D1A" />
         <link rel="icon" href="/favicon.ico" />
       </head>
       <body className="antialiased">
         <IndustrialLoader />
+        {/* Site-wide decorative 3D environment (fixed, behind content, hidden on /admin) */}
+        <IndustrialBackdrop />
         <div id="main-content">
           <Navbar />
           <PageTransition>

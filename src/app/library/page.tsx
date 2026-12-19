@@ -98,18 +98,18 @@ export default function LibraryPage() {
   });
 
   return (
-    <div style={{ background: "var(--color-bg-primary)" }}>
+    <div>
       {/* Hero */}
       <section className="relative pt-32 pb-16 overflow-hidden">
         <div className="absolute inset-0 industrial-grid opacity-25" />
         <ParticleField count={25} />
         <div className="container-portfolio relative z-10">
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
-            <div className="label-tag mb-4" style={{ color: "#0077FF" }}>◆ DOCUMENTATION</div>
-            <h1 className="heading-hero mb-4" style={{ color: "white", fontFamily: "var(--font-manrope)" }}>
+            <div className="label-tag mb-4" style={{ color: "#FF8A3D" }}>◆ DOCUMENTATION</div>
+            <h1 className="heading-hero mb-4" style={{ color: "white", fontFamily: "var(--font-display)" }}>
               Ma Bibliothèque Technique
             </h1>
-            <p className="text-lg max-w-2xl" style={{ color: "#64748B" }}>
+            <p className="text-lg max-w-2xl" style={{ color: "#8B96A5" }}>
               Recherches personnelles, manuels techniques, catalogues et ressources de formation.
             </p>
           </motion.div>
@@ -117,11 +117,11 @@ export default function LibraryPage() {
       </section>
 
       {/* Filters */}
-      <section className="sticky top-16 z-30 py-4" style={{ background: "rgba(5,13,26,0.9)", backdropFilter: "blur(20px)", borderBottom: "1px solid rgba(0,119,255,0.1)" }}>
+      <section className="sticky top-16 z-30 py-4" style={{ background: "rgba(7,9,12,0.95)", borderBottom: "1px solid rgba(90,169,255,0.1)" }}>
         <div className="container-portfolio space-y-3">
           {/* Search */}
           <div className="relative max-w-md">
-            <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: "#475569" }} />
+            <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: "#6F7A89" }} />
             <input
               type="text"
               placeholder="Rechercher un document..."
@@ -129,8 +129,8 @@ export default function LibraryPage() {
               onChange={(e) => setSearch(e.target.value)}
               className="w-full pl-9 pr-4 py-2.5 rounded-xl text-sm outline-none transition-all duration-300"
               style={{
-                background: "rgba(13,21,37,0.8)",
-                border: "1px solid rgba(0,119,255,0.2)",
+                background: "rgba(13,16,21,0.8)",
+                border: "1px solid rgba(90,169,255,0.2)",
                 color: "white",
               }}
             />
@@ -144,9 +144,9 @@ export default function LibraryPage() {
                   onClick={() => setSection(s)}
                   className="px-3 py-1 rounded-lg text-xs font-medium transition-all duration-200"
                   style={{
-                    background: section === s ? "rgba(0,119,255,0.2)" : "transparent",
-                    border: `1px solid ${section === s ? "rgba(0,119,255,0.5)" : "rgba(255,255,255,0.05)"}`,
-                    color: section === s ? "#00C3FF" : "#475569",
+                    background: section === s ? "rgba(90,169,255,0.2)" : "transparent",
+                    border: `1px solid ${section === s ? "rgba(90,169,255,0.5)" : "rgba(255,255,255,0.05)"}`,
+                    color: section === s ? "#36C5F0" : "#6F7A89",
                   }}
                 >
                   {s}
@@ -161,9 +161,9 @@ export default function LibraryPage() {
                   onClick={() => setDomain(d)}
                   className="px-3 py-1 rounded-lg text-xs font-medium transition-all duration-200"
                   style={{
-                    background: domain === d ? "rgba(255,107,0,0.15)" : "transparent",
-                    border: `1px solid ${domain === d ? "rgba(255,107,0,0.4)" : "rgba(255,255,255,0.05)"}`,
-                    color: domain === d ? "#FF8C33" : "#475569",
+                    background: domain === d ? "rgba(255,106,26,0.15)" : "transparent",
+                    border: `1px solid ${domain === d ? "rgba(255,106,26,0.4)" : "rgba(255,255,255,0.05)"}`,
+                    color: domain === d ? "#36C5F0" : "#6F7A89",
                   }}
                 >
                   {d}
@@ -177,7 +177,7 @@ export default function LibraryPage() {
       {/* Grid */}
       <section className="section-pad">
         <div className="container-portfolio">
-          <div className="label-tag mb-6" style={{ color: "#475569" }}>
+          <div className="label-tag mb-6" style={{ color: "#6F7A89" }}>
             {filtered.length} document{filtered.length > 1 ? "s" : ""}
           </div>
 
@@ -195,16 +195,16 @@ export default function LibraryPage() {
                     transition={{ delay: i * 0.04, duration: 0.4 }}
                     className="flex items-center gap-4 p-4 rounded-xl card-hover"
                     style={{
-                      background: "rgba(13,21,37,0.6)",
-                      border: "1px solid rgba(0,119,255,0.1)",
+                      background: "rgba(13,16,21,0.6)",
+                      border: "1px solid rgba(90,169,255,0.1)",
                     }}
                   >
                     {/* Icon */}
                     <div
                       className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
-                      style={{ background: "rgba(0,119,255,0.1)", border: "1px solid rgba(0,119,255,0.2)" }}
+                      style={{ background: "rgba(90,169,255,0.1)", border: "1px solid rgba(90,169,255,0.2)" }}
                     >
-                      <SectionIcon size={16} style={{ color: "#0077FF" }} />
+                      <SectionIcon size={16} style={{ color: "#5AA9FF" }} />
                     </div>
 
                     {/* Content */}
@@ -215,7 +215,7 @@ export default function LibraryPage() {
                       <div className="flex gap-2 flex-wrap">
                         <IndustrialBadge>{doc.section}</IndustrialBadge>
                         <IndustrialBadge>{doc.domain}</IndustrialBadge>
-                        <span className="text-xs" style={{ color: "#334155" }}>
+                        <span className="text-xs" style={{ color: "#525C69" }}>
                           {formatFileSize(doc.size)} · {doc.date}
                         </span>
                       </div>
@@ -228,9 +228,9 @@ export default function LibraryPage() {
                         download
                         className="flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold transition-all duration-300 hover:scale-105 flex-shrink-0"
                         style={{
-                          background: "rgba(0,119,255,0.12)",
-                          border: "1px solid rgba(0,119,255,0.3)",
-                          color: "#00C3FF",
+                          background: "rgba(90,169,255,0.12)",
+                          border: "1px solid rgba(90,169,255,0.3)",
+                          color: "#36C5F0",
                         }}
                       >
                         <Download size={13} />
@@ -240,9 +240,9 @@ export default function LibraryPage() {
                       <div
                         className="flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-medium flex-shrink-0"
                         style={{
-                          background: "rgba(255,107,0,0.06)",
-                          border: "1px solid rgba(255,107,0,0.2)",
-                          color: "#FF6B00",
+                          background: "rgba(255,106,26,0.06)",
+                          border: "1px solid rgba(255,106,26,0.2)",
+                          color: "#FF6A1A",
                         }}
                       >
                         <Lock size={13} />

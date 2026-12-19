@@ -26,14 +26,14 @@ const STATUSES = ["resolved", "in_progress", "observation"];
 const CRIT_COLOR: Record<string, string> = { critical: "#EF4444", major: "#F97316", medium: "#EAB308", minor: "#22C55E" };
 const CRIT_LABEL: Record<string, string> = { critical: "Critique", major: "Majeur", medium: "Modéré", minor: "Mineur" };
 const STATUS_LABEL: Record<string, string> = { resolved: "Résolu", in_progress: "En cours", observation: "Observation" };
-const STATUS_COLOR: Record<string, string> = { resolved: "#22C55E", in_progress: "#0077FF", observation: "#EAB308" };
+const STATUS_COLOR: Record<string, string> = { resolved: "#22C55E", in_progress: "#1677FF", observation: "#EAB308" };
 
 const BLANK: Omit<Incident, "id"> = {
   title_fr: "", domain: "Électrique", criticality: "major", status: "resolved",
   site: "IMACAB", downtime: 0, symptoms_fr: "", root_cause_fr: "", solution_fr: "", lessons_fr: "",
 };
 
-const INPUT = { background: "rgba(5,13,26,0.8)", border: "1px solid rgba(0,119,255,0.2)", color: "white" };
+const INPUT = { background: "rgba(7,9,12,0.8)", border: "1px solid rgba(22,119,255,0.2)", color: "white" };
 
 export default function AdminTroubleshootingPage() {
   const [incidents, setIncidents] = useState<Incident[]>([]);
@@ -97,13 +97,13 @@ export default function AdminTroubleshootingPage() {
         {/* Header */}
         <div className="flex items-center justify-between mb-8">
           <div>
-            <div className="label-tag mb-2" style={{ color: "#FF6B00" }}>◆ GESTION</div>
-            <h1 className="heading-xl" style={{ color: "white", fontFamily: "var(--font-manrope)" }}>Troubleshooting</h1>
+            <div className="label-tag mb-2" style={{ color: "#1677FF" }}>◆ GESTION</div>
+            <h1 className="heading-xl" style={{ color: "white", fontFamily: "var(--font-display)" }}>Troubleshooting</h1>
           </div>
           <button
             onClick={() => { setShowForm(!showForm); setEditId(null); setForm(BLANK); }}
             className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-300 hover:scale-105"
-            style={{ background: "linear-gradient(135deg, #0077FF, #00C3FF)", color: "white" }}
+            style={{ background: "linear-gradient(135deg, #1677FF, #36C5F0)", color: "white" }}
           >
             <Plus size={16} /> Nouvelle intervention
           </button>
@@ -115,15 +115,15 @@ export default function AdminTroubleshootingPage() {
             initial={{ opacity: 0, y: -15 }}
             animate={{ opacity: 1, y: 0 }}
             className="p-6 rounded-2xl mb-6"
-            style={{ background: "rgba(13,21,37,0.9)", border: "1px solid rgba(0,119,255,0.25)" }}
+            style={{ background: "rgba(13,16,21,0.9)", border: "1px solid rgba(22,119,255,0.25)" }}
           >
-            <h2 className="font-bold text-lg mb-5" style={{ color: "white", fontFamily: "var(--font-manrope)" }}>
+            <h2 className="font-bold text-lg mb-5" style={{ color: "white", fontFamily: "var(--font-display)" }}>
               {editId ? "Modifier l'intervention" : "Nouvelle intervention"}
             </h2>
 
             <div className="grid sm:grid-cols-2 gap-4 mb-4">
               <div className="sm:col-span-2">
-                <label className="label-tag block mb-1.5" style={{ color: "#475569" }}>TITRE *</label>
+                <label className="label-tag block mb-1.5" style={{ color: "#525C69" }}>TITRE *</label>
                 <input className="w-full px-4 py-2.5 rounded-xl text-sm outline-none" style={INPUT}
                   value={form.title_fr} onChange={(e) => setForm({ ...form, title_fr: e.target.value })}
                   placeholder="Titre de l'intervention..." />
@@ -131,12 +131,12 @@ export default function AdminTroubleshootingPage() {
 
               {SELECT_FIELDS.map(({ key, label, options, display }) => (
                 <div key={key}>
-                  <label className="label-tag block mb-1.5" style={{ color: "#475569" }}>{label}</label>
+                  <label className="label-tag block mb-1.5" style={{ color: "#525C69" }}>{label}</label>
                   <select className="w-full px-4 py-2.5 rounded-xl text-sm outline-none" style={INPUT}
                     value={form[key as keyof typeof form] as string}
                     onChange={(e) => setForm({ ...form, [key]: e.target.value })}>
                     {options.map((o) => (
-                      <option key={o} value={o} style={{ background: "#0A0F1C" }}>
+                      <option key={o} value={o} style={{ background: "#07090C" }}>
                         {display ? display[o] : o}
                       </option>
                     ))}
@@ -145,7 +145,7 @@ export default function AdminTroubleshootingPage() {
               ))}
 
               <div>
-                <label className="label-tag block mb-1.5" style={{ color: "#475569" }}>TEMPS D'ARRÊT (min)</label>
+                <label className="label-tag block mb-1.5" style={{ color: "#525C69" }}>TEMPS D'ARRÊT (min)</label>
                 <input type="number" className="w-full px-4 py-2.5 rounded-xl text-sm outline-none" style={INPUT}
                   value={form.downtime} onChange={(e) => setForm({ ...form, downtime: parseInt(e.target.value) || 0 })} />
               </div>
@@ -153,7 +153,7 @@ export default function AdminTroubleshootingPage() {
 
             {TEXT_AREAS.map(({ key, label }) => (
               <div key={key} className="mb-4">
-                <label className="label-tag block mb-1.5" style={{ color: "#475569" }}>{label}</label>
+                <label className="label-tag block mb-1.5" style={{ color: "#525C69" }}>{label}</label>
                 <textarea rows={3} className="w-full px-4 py-2.5 rounded-xl text-sm outline-none resize-none" style={INPUT}
                   value={form[key as keyof typeof form] as string}
                   onChange={(e) => setForm({ ...form, [key]: e.target.value })}
@@ -164,12 +164,12 @@ export default function AdminTroubleshootingPage() {
             <div className="flex gap-3">
               <button onClick={handleSave} disabled={saving || !form.title_fr}
                 className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold disabled:opacity-50"
-                style={{ background: "linear-gradient(135deg, #0077FF, #00C3FF)", color: "white" }}>
+                style={{ background: "linear-gradient(135deg, #1677FF, #36C5F0)", color: "white" }}>
                 <Save size={14} /> {saving ? "Enregistrement..." : "Enregistrer"}
               </button>
               <button onClick={() => { setShowForm(false); setEditId(null); }}
                 className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm"
-                style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", color: "#64748B" }}>
+                style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", color: "#6F7A89" }}>
                 <X size={14} /> Annuler
               </button>
             </div>
@@ -180,7 +180,7 @@ export default function AdminTroubleshootingPage() {
         {loading ? (
           <div className="text-center py-16" style={{ color: "#334155" }}>Chargement des interventions...</div>
         ) : incidents.length === 0 ? (
-          <div className="text-center py-16 rounded-2xl" style={{ border: "1px dashed rgba(0,119,255,0.2)", color: "#334155" }}>
+          <div className="text-center py-16 rounded-2xl" style={{ border: "1px dashed rgba(22,119,255,0.2)", color: "#334155" }}>
             <Wrench size={32} className="mx-auto mb-3 opacity-30" />
             <p className="text-sm">Aucune intervention documentée</p>
           </div>
@@ -188,37 +188,37 @@ export default function AdminTroubleshootingPage() {
           <div className="space-y-3">
             {incidents.map((inc) => (
               <div key={inc.id} className="rounded-2xl overflow-hidden"
-                style={{ background: "rgba(13,21,37,0.7)", border: "1px solid rgba(0,119,255,0.1)" }}>
+                style={{ background: "rgba(13,16,21,0.7)", border: "1px solid rgba(22,119,255,0.1)" }}>
                 <div className="flex items-center gap-4 p-4 cursor-pointer"
                   onClick={() => setExpandedId(expandedId === inc.id ? null : inc.id)}>
                   <div className="w-2 h-2 rounded-full flex-shrink-0" style={{ background: CRIT_COLOR[inc.criticality] }} />
                   <div className="flex-1 min-w-0">
                     <div className="text-sm font-semibold truncate" style={{ color: "white" }}>{inc.title_fr}</div>
                     <div className="flex gap-2 mt-0.5 flex-wrap">
-                      <span className="label-tag" style={{ color: "#475569" }}>{inc.domain}</span>
-                      <span className="label-tag" style={{ color: "#475569" }}>·</span>
-                      <span className="label-tag" style={{ color: "#475569" }}>{inc.site}</span>
-                      <span className="label-tag" style={{ color: "#475569" }}>·</span>
+                      <span className="label-tag" style={{ color: "#525C69" }}>{inc.domain}</span>
+                      <span className="label-tag" style={{ color: "#525C69" }}>·</span>
+                      <span className="label-tag" style={{ color: "#525C69" }}>{inc.site}</span>
+                      <span className="label-tag" style={{ color: "#525C69" }}>·</span>
                       <span className="label-tag" style={{ color: CRIT_COLOR[inc.criticality] }}>{CRIT_LABEL[inc.criticality]}</span>
-                      <span className="label-tag" style={{ color: "#475569" }}>·</span>
+                      <span className="label-tag" style={{ color: "#525C69" }}>·</span>
                       <span className="label-tag" style={{ color: STATUS_COLOR[inc.status] }}>{STATUS_LABEL[inc.status]}</span>
                     </div>
                   </div>
                   <div className="flex items-center gap-2 flex-shrink-0">
                     <button onClick={(e) => { e.stopPropagation(); handleEdit(inc); }}
                       className="w-8 h-8 flex items-center justify-center rounded-lg"
-                      style={{ background: "rgba(0,119,255,0.1)", color: "#0077FF" }}><Edit2 size={13} /></button>
+                      style={{ background: "rgba(22,119,255,0.1)", color: "#1677FF" }}><Edit2 size={13} /></button>
                     <button onClick={(e) => { e.stopPropagation(); handleDelete(inc.id); }}
                       className="w-8 h-8 flex items-center justify-center rounded-lg"
                       style={{ background: "rgba(239,68,68,0.1)", color: "#EF4444" }}><Trash2 size={13} /></button>
                     {expandedId === inc.id
-                      ? <ChevronUp size={14} style={{ color: "#475569" }} />
-                      : <ChevronDown size={14} style={{ color: "#475569" }} />}
+                      ? <ChevronUp size={14} style={{ color: "#525C69" }} />
+                      : <ChevronDown size={14} style={{ color: "#525C69" }} />}
                   </div>
                 </div>
 
                 {expandedId === inc.id && (
-                  <div className="px-4 pb-4 space-y-3" style={{ borderTop: "1px solid rgba(0,119,255,0.08)" }}>
+                  <div className="px-4 pb-4 space-y-3" style={{ borderTop: "1px solid rgba(22,119,255,0.08)" }}>
                     {[
                       { l: "Symptômes", v: inc.symptoms_fr },
                       { l: "Cause racine", v: inc.root_cause_fr },
@@ -227,12 +227,12 @@ export default function AdminTroubleshootingPage() {
                     ].map(({ l, v }) => v ? (
                       <div key={l} className="pt-3">
                         <div className="label-tag mb-1" style={{ color: "#334155" }}>{l.toUpperCase()}</div>
-                        <p className="text-sm leading-relaxed" style={{ color: "#64748B" }}>{v}</p>
+                        <p className="text-sm leading-relaxed" style={{ color: "#6F7A89" }}>{v}</p>
                       </div>
                     ) : null)}
                     <div className="pt-2">
                       <div className="label-tag mb-1" style={{ color: "#334155" }}>TEMPS D'ARRÊT</div>
-                      <p className="text-sm" style={{ color: "#64748B" }}>{inc.downtime} minutes</p>
+                      <p className="text-sm" style={{ color: "#6F7A89" }}>{inc.downtime} minutes</p>
                     </div>
                   </div>
                 )}
