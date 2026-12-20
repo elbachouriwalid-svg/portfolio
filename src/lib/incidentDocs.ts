@@ -109,3 +109,13 @@ export async function removeAllIncidentDocs(sb: SupabaseClient, incidentId: stri
     docs.map((d) => d.path)
   );
 }
+
+/**
+ * Link that really downloads the file. Browsers ignore the `download` attribute on
+ * cross-origin links (they open the PDF instead); Supabase Storage honours `?download=`
+ * by sending a Content-Disposition: attachment header.
+ */
+export function forceDownloadUrl(url: string) {
+  if (!/\/storage\/v1\/object\/public\//.test(url)) return url;
+  return url + (url.includes("?") ? "&" : "?") + "download=";
+}

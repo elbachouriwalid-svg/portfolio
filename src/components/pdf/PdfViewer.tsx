@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import type { PDFDocumentProxy } from "pdfjs-dist";
 import { ChevronLeft, ChevronRight, Download, ExternalLink, Minus, Plus, X, Maximize2, FileText } from "lucide-react";
 import { openPdf } from "./pdfEngine";
+import { forceDownloadUrl } from "@/lib/incidentDocs";
 
 export interface ViewerDoc {
   url: string;
@@ -209,7 +210,7 @@ export function PdfViewer({ docs, index, onClose }: { docs: ViewerDoc[]; index: 
         <a className={btn} style={btnStyle} href={doc.url} target="_blank" rel="noopener noreferrer" aria-label="Ouvrir dans un nouvel onglet">
           <ExternalLink size={15} />
         </a>
-        <a className={btn} style={{ ...btnStyle, color: "#36C5F0", borderColor: "rgba(54,197,240,0.3)" }} href={doc.url} download aria-label="Télécharger">
+        <a className={btn} style={{ ...btnStyle, color: "#36C5F0", borderColor: "rgba(54,197,240,0.3)" }} href={forceDownloadUrl(doc.url)} download aria-label="Télécharger">
           <Download size={15} />
         </a>
         <button ref={closeBtn} className={btn} style={btnStyle} onClick={onClose} aria-label="Fermer">

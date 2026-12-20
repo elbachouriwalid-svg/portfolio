@@ -1,9 +1,19 @@
 "use client";
 import { useState, useEffect } from "react";
 import { AdminLayout } from "@/components/admin/AdminLayout";
-import { motion } from "framer-motion";
-import { Plus, Edit2, Trash2, Save, X, Library, Upload, FileText, Lock, Globe } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Plus, Edit2, Trash2, Save, X, Library, Upload, FileText, Lock, Globe, Eye, Loader2, AlertCircle } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import { PdfThumbnail } from "@/components/pdf/PdfThumbnail";
+import { PdfViewer } from "@/components/pdf/PdfViewer";
+
+const isPdf = (url: string) => /\.pdf(\?|$)/i.test(url);
+/** Storage path of a file of the "documents" bucket, from its public URL (null if elsewhere). */
+const storagePath = (url: string) => {
+  const m = url.match(/\/storage\/v1\/object\/public\/documents\/(.+?)(\?|$)/);
+  return m ? decodeURIComponent(m[1]) : null;
+};
+const MAX_MB = 50;
 
 interface Document {
   id: string;
@@ -38,6 +48,9 @@ export default function AdminLibraryPage() {
   const [tagInput, setTagInput] = useState("");
   const [uploading, setUploading] = useState(false);
   const [filterSection, setFilterSection] = useState("Tous");
+  const [uploadError, setUploadError] = useState("");
+  const [dragging, setDragging] = useState(false);
+  const [preview, setPreview] = useState<{ url: string; title: string } | null>(null);
 
   useEffect(() => { fetchData(); }, []);
 
@@ -67,18 +80,32 @@ export default function AdminLibraryPage() {
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm("Supprimer ce document ?")) return;
-    await createClient().from("documents").delete().eq("id", id);
+    if (!confirm("Supprimer ce document et son fichier ?")) return;
+    const sb = createClient();
+    const doc = docs.find((d) => d.id === id);
+    const path = doc?.file_url ? storagePath(doc.file_url) : null;
+    if (path) await sb.storage.from("documents").remove([path]).catch(() => {});
+    await sb.from("documents").delete().eq("id", id);
     setDocs((prev) => prev.filter((d) => d.id !== id));
   };
 
   const handleFileUpload = async (file: File) => {
+    setUploadError("");
+    if (file.size > MAX_MB * 1024 * 1024) {
+      setUploadError(`Fichier trop volumineux (max ${MAX_MB} Mo).`);
+      return;
+    }
     setUploading(true);
     const supabase = createClient();
-    const ext = file.name.split(".").pop();
-    const path = `${Date.now()}_${file.name.replace(/\s/g, "_")}`;
-    const { error } = await supabase.storage.from("documents").upload(path, file, { upsert: true });
-    if (!error) {
+    const safe = file.name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9._-]+/g, "_");
+    const path = `library/${Date.now()}_${safe}`;
+    const { error } = await supabase.storage.from("documents").upload(path, file, {
+      upsert: true,
+      contentType: file.type || (isPdf(file.name) ? "application/pdf" : "application/octet-stream"),
+    });
+    if (error) {
+      setUploadError(error.message || "Erreur d'upload Supabase Storage");
+    } else {
       const { data: { publicUrl } } = supabase.storage.from("documents").getPublicUrl(path);
       const sizeMB = (file.size / 1024 / 1024).toFixed(1);
       setForm((f) => ({ ...f, file_url: publicUrl, file_size: `${sizeMB} MB` }));
@@ -179,25 +206,52 @@ export default function AdminLibraryPage() {
               {form.file_url ? (
                 <div className="flex items-center gap-3 p-3 rounded-xl"
                   style={{ background: "rgba(34,197,94,0.08)", border: "1px solid rgba(34,197,94,0.2)" }}>
-                  <FileText size={16} style={{ color: "#22C55E", flexShrink: 0 }} />
+                  {isPdf(form.file_url) ? (
+                    <button type="button" onClick={() => setPreview({ url: form.file_url, title: form.title_fr || "Aperçu" })}
+                      className="w-12 flex-shrink-0 rounded overflow-hidden" style={{ border: "1px solid rgba(163,173,186,0.2)" }}
+                      aria-label="Aperçu du PDF">
+                      <PdfThumbnail url={form.file_url} />
+                    </button>
+                  ) : (
+                    <FileText size={16} style={{ color: "#22C55E", flexShrink: 0 }} />
+                  )}
                   <div className="flex-1 min-w-0">
-                    <div className="text-xs truncate" style={{ color: "#22C55E" }}>Fichier chargé ({form.file_size})</div>
+                    <div className="text-xs truncate" style={{ color: "#22C55E" }}>
+                      {isPdf(form.file_url) ? "PDF chargé" : "Fichier chargé"} ({form.file_size})
+                    </div>
+                    {isPdf(form.file_url) && (
+                      <button type="button" onClick={() => setPreview({ url: form.file_url, title: form.title_fr || "Aperçu" })}
+                        className="mt-1 inline-flex items-center gap-1 text-xs" style={{ color: "#5AA9FF" }}>
+                        <Eye size={12} /> Aperçu
+                      </button>
+                    )}
                   </div>
-                  <button onClick={() => setForm({ ...form, file_url: "", file_size: "" })} style={{ color: "#EF4444" }}>
+                  <button onClick={() => setForm({ ...form, file_url: "", file_size: "" })} style={{ color: "#EF4444" }} aria-label="Retirer le fichier">
                     <X size={14} />
                   </button>
                 </div>
               ) : (
                 <div
                   className="border-2 border-dashed rounded-xl p-6 text-center cursor-pointer transition-all hover:opacity-80"
-                  style={{ borderColor: "rgba(22,119,255,0.3)" }}
-                  onClick={() => document.getElementById("doc-upload")?.click()}
+                  style={{ borderColor: dragging ? "#1677FF" : "rgba(22,119,255,0.3)", background: dragging ? "rgba(22,119,255,0.06)" : "transparent" }}
+                  onClick={() => !uploading && document.getElementById("doc-upload")?.click()}
+                  onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
+                  onDragLeave={() => setDragging(false)}
+                  onDrop={(e) => { e.preventDefault(); setDragging(false); const f = e.dataTransfer.files?.[0]; if (f) handleFileUpload(f); }}
                 >
-                  <Upload size={24} className="mx-auto mb-2" style={{ color: "#334155" }} />
+                  {uploading
+                    ? <Loader2 size={24} className="mx-auto mb-2 animate-spin" style={{ color: "#36C5F0" }} />
+                    : <Upload size={24} className="mx-auto mb-2" style={{ color: dragging ? "#1677FF" : "#334155" }} />}
                   <p className="text-sm" style={{ color: "#6F7A89" }}>
-                    {uploading ? "Upload en cours..." : "Cliquer pour uploader le fichier"}
+                    {uploading ? "Upload en cours..." : dragging ? "Relâche pour ajouter" : "Glisser-déposer ou cliquer pour uploader le fichier"}
                   </p>
-                  <p className="text-xs mt-1" style={{ color: "#334155" }}>PDF, ZIP, DOCX — Max 50 MB</p>
+                  <p className="text-xs mt-1" style={{ color: "#334155" }}>PDF (avec aperçu), ZIP, DOCX, XLSX, PPTX — Max {MAX_MB} MB</p>
+                </div>
+              )}
+              {uploadError && (
+                <div className="mt-2 flex items-start gap-2 px-3 py-2 rounded-lg text-xs"
+                  style={{ background: "rgba(239,68,68,0.08)", border: "1px solid rgba(239,68,68,0.2)", color: "#F87171" }}>
+                  <AlertCircle size={14} className="flex-shrink-0 mt-0.5" /> {uploadError}
                 </div>
               )}
               <input id="doc-upload" type="file" accept=".pdf,.zip,.docx,.xlsx,.pptx" className="hidden"
@@ -299,6 +353,10 @@ export default function AdminLibraryPage() {
                   </div>
                 </div>
                 <div className="flex gap-2 flex-shrink-0">
+                  {d.file_url && isPdf(d.file_url) && (
+                    <button onClick={() => setPreview({ url: d.file_url, title: d.title_fr })} className="w-8 h-8 flex items-center justify-center rounded-lg"
+                      style={{ background: "rgba(255,106,26,0.1)", color: "#FF8A3D" }} aria-label={`Aperçu de ${d.title_fr}`}><Eye size={13} /></button>
+                  )}
                   <button onClick={() => handleEdit(d)} className="w-8 h-8 flex items-center justify-center rounded-lg"
                     style={{ background: "rgba(22,119,255,0.1)", color: "#1677FF" }}><Edit2 size={13} /></button>
                   <button onClick={() => handleDelete(d.id)} className="w-8 h-8 flex items-center justify-center rounded-lg"
@@ -309,6 +367,10 @@ export default function AdminLibraryPage() {
           </div>
         )}
       </div>
+
+      <AnimatePresence>
+        {preview && <PdfViewer docs={[preview]} index={0} onClose={() => setPreview(null)} />}
+      </AnimatePresence>
     </AdminLayout>
   );
 }

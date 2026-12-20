@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Eye, FileText, Download } from "lucide-react";
 import { PdfThumbnail } from "./PdfThumbnail";
 import { PdfViewer } from "./PdfViewer";
-import { formatBytes, type IncidentDoc } from "@/lib/incidentDocs";
+import { formatBytes, forceDownloadUrl, type IncidentDoc } from "@/lib/incidentDocs";
 
 /**
  * "Documents techniques" block of an intervention: a gallery of first-page previews;
@@ -78,7 +78,7 @@ export function IncidentDocuments({ docs, loading }: { docs: IncidentDoc[]; load
               </div>
              </button>
               <a
-                href={d.url}
+                href={forceDownloadUrl(d.url)}
                 download
                 className="absolute bottom-2.5 right-2.5 w-6 h-6 rounded flex items-center justify-center transition-colors"
                 style={{ color: "#36C5F0", background: "rgba(54,197,240,0.08)" }}
