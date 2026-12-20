@@ -4,6 +4,8 @@ import { AdminLayout } from "@/components/admin/AdminLayout";
 import { motion } from "framer-motion";
 import { Plus, Edit2, Trash2, Save, X, ChevronDown, ChevronUp, Wrench } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import { IncidentDocsManager } from "@/components/admin/IncidentDocsManager";
+import { removeAllIncidentDocs } from "@/lib/incidentDocs";
 
 interface Incident {
   id: string;
@@ -43,6 +45,7 @@ export default function AdminTroubleshootingPage() {
   const [form, setForm] = useState<Omit<Incident, "id">>(BLANK);
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  const [notice, setNotice] = useState("");
 
   useEffect(() => { fetchData(); }, []);
 
@@ -60,20 +63,32 @@ export default function AdminTroubleshootingPage() {
     if (editId) {
       await supabase.from("incidents").update({ ...form, updated_at: new Date().toISOString() }).eq("id", editId);
     } else {
-      await supabase.from("incidents").insert({ ...form });
+      // a new intervention stays open in edit mode so its PDF documents can be added right away
+      const { data } = await supabase.from("incidents").insert({ ...form }).select("id").single();
+      await fetchData();
+      setSaving(false);
+      if (data?.id) {
+        setEditId(data.id);
+        setNotice("Intervention créée — vous pouvez maintenant y joindre des documents PDF.");
+        return;
+      }
+      setForm(BLANK); setShowForm(false);
+      return;
     }
     await fetchData();
-    setForm(BLANK); setEditId(null); setShowForm(false); setSaving(false);
+    setForm(BLANK); setEditId(null); setShowForm(false); setSaving(false); setNotice("");
   };
 
   const handleEdit = (inc: Incident) => {
     const { id, ...rest } = inc;
-    setForm(rest); setEditId(id); setShowForm(true);
+    setForm(rest); setEditId(id); setShowForm(true); setNotice("");
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm("Supprimer cette intervention ?")) return;
-    await createClient().from("incidents").delete().eq("id", id);
+    if (!confirm("Supprimer cette intervention et ses documents PDF ?")) return;
+    const sb = createClient();
+    await removeAllIncidentDocs(sb, id).catch(() => {}); // documents first; the intervention is deleted anyway
+    await sb.from("incidents").delete().eq("id", id);
     setIncidents((prev) => prev.filter((i) => i.id !== id));
   };
 
@@ -101,7 +116,7 @@ export default function AdminTroubleshootingPage() {
             <h1 className="heading-xl" style={{ color: "white", fontFamily: "var(--font-display)" }}>Troubleshooting</h1>
           </div>
           <button
-            onClick={() => { setShowForm(!showForm); setEditId(null); setForm(BLANK); }}
+            onClick={() => { setShowForm(!showForm); setEditId(null); setForm(BLANK); setNotice(""); }}
             className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-300 hover:scale-105"
             style={{ background: "linear-gradient(135deg, #1677FF, #36C5F0)", color: "white" }}
           >
@@ -161,13 +176,29 @@ export default function AdminTroubleshootingPage() {
               </div>
             ))}
 
+            {notice && (
+              <div className="mb-4 px-4 py-2.5 rounded-xl text-xs"
+                style={{ background: "rgba(34,197,94,0.08)", border: "1px solid rgba(34,197,94,0.2)", color: "#4ADE80" }}>
+                {notice}
+              </div>
+            )}
+
+            {editId ? (
+              <IncidentDocsManager incidentId={editId} />
+            ) : (
+              <div className="mb-5 px-4 py-3 rounded-xl text-xs"
+                style={{ background: "rgba(22,119,255,0.06)", border: "1px dashed rgba(22,119,255,0.25)", color: "#8B96A5" }}>
+                Documents PDF : enregistrez d&apos;abord l&apos;intervention, vous pourrez ensuite y joindre vos rapports et schémas.
+              </div>
+            )}
+
             <div className="flex gap-3">
               <button onClick={handleSave} disabled={saving || !form.title_fr}
                 className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold disabled:opacity-50"
                 style={{ background: "linear-gradient(135deg, #1677FF, #36C5F0)", color: "white" }}>
                 <Save size={14} /> {saving ? "Enregistrement..." : "Enregistrer"}
               </button>
-              <button onClick={() => { setShowForm(false); setEditId(null); }}
+              <button onClick={() => { setShowForm(false); setEditId(null); setNotice(""); }}
                 className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm"
                 style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", color: "#6F7A89" }}>
                 <X size={14} /> Annuler

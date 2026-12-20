@@ -1,16 +1,34 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { createClient } from "@/lib/supabase/client";
+import { listIncidentDocs, listIncidentsWithDocs, type IncidentDoc } from "@/lib/incidentDocs";
+import { IncidentDocuments } from "@/components/pdf/IncidentDocuments";
 import { ParticleField } from "@/components/ui/ParticleField";
 import { IndustrialBadge } from "@/components/ui/IndustrialBadge";
-import { X, Clock, AlertTriangle, Wrench, BookOpen, ChevronRight } from "lucide-react";
+import { X, Clock, AlertTriangle, Wrench, BookOpen, ChevronRight, FileText } from "lucide-react";
 
 const DOMAINS = ["Tous", "Électrique", "Automatisation", "Réseaux", "Mécanique", "Pneumatique", "Utilitaires"];
 const CRITICALITIES = ["Tous", "Critique", "Majeur", "Modéré", "Mineur"];
 const SITES = ["Tous", "SICDA", "IMACAB"];
 const STATUSES = ["Tous", "Résolu", "En cours", "Observation"];
 
-const INCIDENTS = [
+interface Incident {
+  id: string | number;
+  title_fr: string;
+  domain: string;
+  criticality: string;
+  status: string;
+  site: string;
+  downtime: number;
+  symptoms_fr: string;
+  root_cause_fr: string;
+  solution_fr: string;
+  lessons_fr: string;
+}
+
+/** Shown when the database is unreachable or still empty. */
+const STATIC_INCIDENTS: Incident[] = [
   {
     id: 1,
     title_fr: "Court-circuit armoire électrique ligne 3",
@@ -109,9 +127,41 @@ export default function TroubleshootingPage() {
   const [selectedCrit, setSelectedCrit] = useState("Tous");
   const [selectedSite, setSelectedSite] = useState("Tous");
   const [selectedStatus, setSelectedStatus] = useState("Tous");
-  const [openIncident, setOpenIncident] = useState<typeof INCIDENTS[0] | null>(null);
+  const [openIncident, setOpenIncident] = useState<Incident | null>(null);
+  const [incidents, setIncidents] = useState<Incident[]>(STATIC_INCIDENTS);
+  /* ids of the interventions that have PDF documents, and the documents of the open one */
+  const [withDocs, setWithDocs] = useState<Set<string>>(new Set());
+  const [openDocs, setOpenDocs] = useState<IncidentDoc[]>([]);
+  const [docsLoading, setDocsLoading] = useState(false);
 
-  const filtered = INCIDENTS.filter((inc) => {
+  useEffect(() => {
+    const sb = createClient();
+    sb.from("incidents")
+      .select("*")
+      .order("created_at", { ascending: false })
+      .then(({ data, error }) => {
+        if (!error && data && data.length > 0) setIncidents(data as Incident[]);
+      });
+    listIncidentsWithDocs(sb).then(setWithDocs).catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    setOpenDocs([]);
+    if (!openIncident || !withDocs.has(String(openIncident.id))) {
+      setDocsLoading(false);
+      return;
+    }
+    let alive = true;
+    setDocsLoading(true);
+    listIncidentDocs(createClient(), openIncident.id)
+      .then((d) => alive && setOpenDocs(d))
+      .finally(() => alive && setDocsLoading(false));
+    return () => {
+      alive = false;
+    };
+  }, [openIncident, withDocs]);
+
+  const filtered = incidents.filter((inc) => {
     if (selectedDomain !== "Tous" && inc.domain !== selectedDomain) return false;
     if (selectedCrit !== "Tous" && CRIT_MAP[inc.criticality] !== selectedCrit) return false;
     if (selectedSite !== "Tous" && inc.site !== selectedSite) return false;
@@ -216,9 +266,18 @@ export default function TroubleshootingPage() {
                       <IndustrialBadge>{inc.domain}</IndustrialBadge>
                       <IndustrialBadge>{inc.site}</IndustrialBadge>
                     </div>
-                    <div className="flex items-center gap-1.5" style={{ color: "#6F7A89" }}>
-                      <Clock size={12} />
-                      <span className="text-xs">{inc.downtime} min</span>
+                    <div className="flex items-center gap-3">
+                      {withDocs.has(String(inc.id)) && (
+                        <span className="flex items-center gap-1 px-1.5 py-0.5 rounded text-[0.65rem] font-semibold"
+                          style={{ background: "rgba(255,106,26,0.1)", border: "1px solid rgba(255,106,26,0.3)", color: "#FF8A3D" }}
+                          title="Documents PDF disponibles">
+                          <FileText size={11} /> PDF
+                        </span>
+                      )}
+                      <div className="flex items-center gap-1.5" style={{ color: "#6F7A89" }}>
+                        <Clock size={12} />
+                        <span className="text-xs">{inc.downtime} min</span>
+                      </div>
                     </div>
                   </div>
 
@@ -327,6 +386,9 @@ export default function TroubleshootingPage() {
                     <p className="text-sm leading-relaxed" style={{ color: "#94A3B8" }}>{content}</p>
                   </div>
                 ))}
+
+                {/* Documents techniques (PDF) */}
+                <IncidentDocuments docs={openDocs} loading={docsLoading} />
               </div>
             </motion.div>
           </>

@@ -556,3 +556,24 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ═══════════════════════ PDF PREVIEWS ═══════════════════════ */
+/* Loading placeholder for PDF thumbnails / pages — the sheen moves with transform only */
+.pdf-skeleton {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #151A21, #0F1318);
+}
+.pdf-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 60%;
+  background: linear-gradient(100deg, transparent, rgba(163, 173, 186, 0.08), transparent);
+  transform: translateX(-120%);
+  animation: sweep 1.6s ease-in-out infinite;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pdf-skeleton::after { animation: none; }
+}
